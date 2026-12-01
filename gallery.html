@@ -1,57 +1,1050 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1"/>
-<meta name="description" content="Photos of KRSS guard training, fire safety drills, the Emergency Response Team and facility teams."/>
-<meta name="theme-color" content="#0b1941"/>
-<meta name="color-scheme" content="light"/>
-<title>Gallery | Knight Riders Safety Solutions</title>
-<link rel="icon" type="image/png" href="assets/krss-emblem-180.png"/>
-<link rel="apple-touch-icon" href="assets/krss-emblem-180.png"/>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link rel="stylesheet" href="style.css?v=krss-brand-3"/>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Photos and videos of KRSS guard training, fire safety drills, security operations and facility teams.">
+  <meta name="theme-color" content="#0b1941">
+  <meta name="color-scheme" content="light">
+
+  <title>Gallery | Knight Riders Safety Solutions</title>
+
+  <link rel="icon" type="image/png" href="assets/krss-emblem-180.png">
+  <link rel="apple-touch-icon" href="assets/krss-emblem-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="style.css?v=krss-video-filter-1">
+
+  <style>
+    /* ========================================
+       KRSS VIDEO FILTER - GALLERY CARD
+       Existing photo gallery styles unchanged
+    ======================================== */
+
+    .krss-gallery-video-tile {
+      position: relative;
+      display: none;
+      width: 100%;
+      min-width: 0;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      border: 0;
+      border-radius: 15px;
+      background: #071831;
+      box-shadow: 0 12px 35px rgba(11,25,65,.12);
+    }
+
+    .krss-gallery-video-tile[hidden] {
+      display: none !important;
+    }
+
+    .krss-gallery-video-tile video {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      background: #071831;
+    }
+
+    .krss-gallery-video-tile video::-webkit-media-controls {
+      z-index: 3;
+    }
+
+    .krss-gallery-video-tile .gallery-tile-caption {
+      position: absolute;
+      z-index: 2;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      pointer-events: none;
+      padding: 50px 20px 19px;
+      color: #fff;
+      background: linear-gradient(
+        to top,
+        rgba(4,16,38,.88),
+        transparent
+      );
+      transition: opacity .25s ease;
+    }
+
+    .krss-gallery-video-tile .gallery-tile-caption span {
+      display: block;
+      color: #e7b65d;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      margin-bottom: 6px;
+    }
+
+    .krss-gallery-video-tile .gallery-tile-caption strong {
+      display: block;
+      color: #fff;
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.4;
+    }
+
+    /* Keep filter results deterministic */
+    .gallery-masonry > .gallery-tile[hidden] {
+      display: none !important;
+    }
+
+    /* Video card uses photo gallery grid */
+    .gallery-masonry.krss-show-videos {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+      align-items: start;
+    }
+
+    .gallery-masonry.krss-show-videos
+    .krss-gallery-video-tile {
+      display: block;
+    }
+
+    .gallery-masonry.krss-show-videos
+    .krss-gallery-video-tile[hidden] {
+      display: none !important;
+    }
+
+    /* Support the existing pill styling */
+    .gallery-filterbar .filter-pill[data-filter="videos"] {
+      white-space: nowrap;
+    }
+
+    @media (max-width: 900px) {
+      .gallery-masonry.krss-show-videos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .gallery-masonry.krss-show-videos {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .krss-gallery-video-tile {
+        aspect-ratio: 16 / 10;
+        border-radius: 13px;
+      }
+
+      .krss-gallery-video-tile
+      .gallery-tile-caption strong {
+        font-size: 15px;
+      }
+
+      .gallery-filterbar {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+    }
+  </style>
 </head>
+
 <body>
-<a class="skip-to-content" href="#main-content">Skip to main content</a>
-<div class="topbar"><div class="container"><div>✉&nbsp; <a href="mailto:sales@krss.co.in">sales@krss.co.in</a> &nbsp;·&nbsp; Thane (West), Maharashtra</div><div>Industrial Protection &amp; Security Solutions &nbsp;✦&nbsp; <a href="tel:+919004260085">+91 90042 60085</a></div></div></div>
-<header class="header"><div class="container navwrap">
-<a class="logo" href="index.html" aria-label="KRSS Home"><img src="assets/krss-emblem.webp" alt="Knight Riders Safety Solutions logo" width="54" height="54"/><span><strong>KNIGHT RIDERS</strong><small>SAFETY SOLUTIONS · KRSS</small></span></a>
-<nav class="navlinks" id="main-navigation" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About Us</a><a href="security.html">Security</a><a href="facility.html">Facility Management</a><a href="fire-safety.html">Fire Safety</a><a href="gallery.html" class="active" aria-current="page">Gallery</a><a href="contact.html">Contact</a></nav>
-<a class="btn btn-gold" href="contact.html">Get a Quote ↗</a>
-<button type="button" class="menu-toggle" aria-controls="main-navigation" aria-expanded="false" aria-label="Toggle navigation">☰</button>
-</div></header>
-<main id="main-content">
-<section class="editorial-hero hero-gallery"><div class="container editorial-shell">
-<div class="editorial-copy"><div class="hero-index"><span class="index-line"></span>05 / OUR WORK IN ACTION</div><div class="editorial-kicker">REAL TEAMS. REAL TRAINING.</div>
-<h1>A closer look<br/><em>at KRSS in action.</em></h1><p>Moments from guard training, fire safety drills, emergency response and facility operations.</p><div class="editorial-actions"><a class="btn btn-gold" href="#gallery-collection">View Photo Collection <span aria-hidden="true">↗</span></a></div><div class="hero-chips"><span>Guard training</span><span>Fire &amp; ERT drills</span><span>Facility teams</span></div></div>
-<div class="editorial-visual"><img src="assets/training-group.png" alt="KRSS personnel at a training activity" loading="eager" fetchpriority="high" decoding="async"/><div class="photo-tag"><span class="photo-tag-dot"></span>KNIGHT RIDERS SAFETY SOLUTIONS</div></div>
-</div></section>
-<section class="section" id="gallery-collection"><div class="container">
-<div class="section-title center reveal"><div class="eyebrow">A Closer Look</div><h2>People. Practice. Protection.</h2><p>Select any photograph for a closer look.</p></div>
-<div class="gallery-filterbar" role="group" aria-label="Filter photographs"><button class="filter-pill active" type="button" data-filter="all" aria-pressed="true">All Photos</button><button class="filter-pill" type="button" data-filter="training" aria-pressed="false">Training</button><button class="filter-pill" type="button" data-filter="fire" aria-pressed="false">Fire &amp; Response</button><button class="filter-pill" type="button" data-filter="security" aria-pressed="false">Security</button><button class="filter-pill" type="button" data-filter="facility" aria-pressed="false">Facility Teams</button></div>
-<p class="gallery-count" aria-live="polite"></p>
-<div class="gallery-masonry"><button class="gallery-tile reveal" type="button" data-category="training" aria-label="View Guard training"><img src="assets/guard-training.webp" alt="Trainer briefing KRSS guards on patrolling duty" loading="lazy" decoding="async"/><span class="gallery-tile-caption"><span>TRAINING</span><strong>Guard training</strong></span><span class="gallery-zoom" aria-hidden="true">↗</span></button><button class="gallery-tile reveal" type="button" data-category="security" aria-label="View Flag-hoisting ceremony"><img src="assets/officers-salute.png" alt="KRSS officers saluting at a flag-hoisting ceremony" loading="lazy" decoding="async"/><span class="gallery-tile-caption"><span>SECURITY</span><strong>Flag-hoisting ceremony</strong></span><span class="gallery-zoom" aria-hidden="true">↗</span></button><button class="gallery-tile reveal" type="button" data-category="fire" aria-label="View Live demonstration"><img src="assets/fire-demo.webp" alt="Fire safety practical demonstration" loading="lazy" decoding="async"/><span class="gallery-tile-caption"><span>FIRE &amp; RESPONSE</span><strong>Live demonstration</strong></span><span class="gallery-zoom" aria-hidden="true">↗</span></button><button class="gallery-tile reveal" type="button" data-category="security" aria-label="View Security team"><img src="assets/parade.webp" alt="KRSS security team on parade" loading="lazy" decoding="async"/><span class="gallery-tile-caption"><span>SECURITY</span><strong>Security team</strong></span><span class="gallery-zoom" aria-hidden="true">↗</span></button><button class="gallery-tile reveal" type="button" data-category="facility" aria-label="View Housekeeping"><img src="assets/profile-housekeeping.png" alt="Housekeeping staff at work" loading="lazy" decoding="async"/><span class="gallery-tile-caption"><span>FACILITY</span><strong>Housekeeping</strong></span><span class="gallery-zoom" aria-hidden="true">↗</span></button><button class="gallery-tile reveal" type="button" data-category="training" aria-label="View Classroom session"><img src="assets/guard-classroom.webp" alt="KRSS classroom training on duty scenarios" loading="lazy" decoding="async"/><span class="gallery-tile-caption"><span>TRAINING</span><strong>Classroom session</strong></span><span class="gallery-zoom" aria-hidden="true">↗</span></button><button class="gallery-tile reveal" type="button" data-category="fire" aria-label="View Extinguisher drill"><img src="assets/fire-extinguisher.webp" alt="Fire extinguisher practice" loading="lazy" decoding="async"/><span class="gallery-tile-caption"><span>FIRE &amp; RESPONSE</span><strong>Extinguisher drill</strong></span><span class="gallery-zoom" aria-hidden="true">↗</span></button><button class="gallery-tile reveal" type="button" data-category="training" aria-label="View SOP briefing"><img src="assets/guard-sop-briefing.webp" alt="SOP briefing for the KRSS on-ground team" loading="lazy" decoding="async"/><span class="gallery-tile-caption"><span>TRAINING</span><strong>SOP briefing</strong></span><span class="gallery-zoom" aria-hidden="true">↗</span></button><button class="gallery-tile reveal" type="button" data-category="fire" aria-label="View Emergency Response Team"><img src="assets/ert-team.png" alt="KRSS Emergency Response Team fire and rescue drill" loading="lazy" decoding="async"/><span class="gallery-tile-caption"><span>FIRE &amp; RESPONSE</span><strong>Emergency Response Team</strong></span><span class="gallery-zoom" aria-hidden="true">↗</span></button><button class="gallery-tile reveal" type="button" data-category="training" aria-label="View Field training"><img src="assets/outdoor-training.webp" alt="Outdoor operational training" loading="lazy" decoding="async"/><span class="gallery-tile-caption"><span>TRAINING</span><strong>Field training</strong></span><span class="gallery-zoom" aria-hidden="true">↗</span></button><button class="gallery-tile reveal" type="button" data-category="facility" aria-label="View Electrician"><img src="assets/profile-electrician.webp" alt="Electrical maintenance technician" loading="lazy" decoding="async"/><span class="gallery-tile-caption"><span>FACILITY</span><strong>Electrician</strong></span><span class="gallery-zoom" aria-hidden="true">↗</span></button><button class="gallery-tile reveal" type="button" data-category="fire" aria-label="View Fire response"><img src="assets/fire-field.webp" alt="Fire safety field training" loading="lazy" decoding="async"/><span class="gallery-tile-caption"><span>FIRE &amp; RESPONSE</span><strong>Fire response</strong></span><span class="gallery-zoom" aria-hidden="true">↗</span></button><button class="gallery-tile reveal" type="button" data-category="security" aria-label="View Operational drill"><img src="assets/team-drill.webp" alt="KRSS team drill" loading="lazy" decoding="async"/><span class="gallery-tile-caption"><span>SECURITY</span><strong>Operational drill</strong></span><span class="gallery-zoom" aria-hidden="true">↗</span></button><button class="gallery-tile reveal" type="button" data-category="facility" aria-label="View HVAC technician"><img src="assets/profile-hvac.webp" alt="HVAC technician servicing an AC unit" loading="lazy" decoding="async"/><span class="gallery-tile-caption"><span>FACILITY</span><strong>HVAC technician</strong></span><span class="gallery-zoom" aria-hidden="true">↗</span></button><button class="gallery-tile reveal" type="button" data-category="fire" aria-label="View Emergency response"><img src="assets/evacuation.webp" alt="Emergency response activity" loading="lazy" decoding="async"/><span class="gallery-tile-caption"><span>FIRE &amp; RESPONSE</span><strong>Emergency response</strong></span><span class="gallery-zoom" aria-hidden="true">↗</span></button><button class="gallery-tile reveal" type="button" data-category="security" aria-label="View Electronic monitoring"><img src="assets/profile-monitoring.png" alt="Electronic CCTV monitoring operations" loading="lazy" decoding="async"/><span class="gallery-tile-caption"><span>SECURITY</span><strong>Electronic monitoring</strong></span><span class="gallery-zoom" aria-hidden="true">↗</span></button><button class="gallery-tile reveal" type="button" data-category="training" aria-label="View On-site briefing"><img src="assets/safety-briefing.webp" alt="Classroom and on-site safety briefing" loading="lazy" decoding="async"/><span class="gallery-tile-caption"><span>TRAINING</span><strong>On-site briefing</strong></span><span class="gallery-zoom" aria-hidden="true">↗</span></button><button class="gallery-tile reveal" type="button" data-category="facility" aria-label="View Gardening"><img src="assets/profile-gardener.png" alt="Gardener tending a flower bed" loading="lazy" decoding="async"/><span class="gallery-tile-caption"><span>FACILITY</span><strong>Gardening</strong></span><span class="gallery-zoom" aria-hidden="true">↗</span></button><button class="gallery-tile reveal" type="button" data-category="fire" aria-label="View Fire safety"><img src="assets/fire-training.webp" alt="Fire safety training session" loading="lazy" decoding="async"/><span class="gallery-tile-caption"><span>FIRE &amp; RESPONSE</span><strong>Fire safety</strong></span><span class="gallery-zoom" aria-hidden="true">↗</span></button><button class="gallery-tile reveal" type="button" data-category="training" aria-label="View Team training"><img src="assets/training-group.png" alt="Team training programme" loading="lazy" decoding="async"/><span class="gallery-tile-caption"><span>TRAINING</span><strong>Team training</strong></span><span class="gallery-zoom" aria-hidden="true">↗</span></button><button class="gallery-tile reveal" type="button" data-category="security" aria-label="View Guards on duty"><img src="assets/security-team.png" alt="KRSS uniformed guards" loading="lazy" decoding="async"/><span class="gallery-tile-caption"><span>SECURITY</span><strong>Guards on duty</strong></span><span class="gallery-zoom" aria-hidden="true">↗</span></button></div>
-</div></section>
-<div class="lightbox" role="dialog" aria-modal="true" aria-label="Gallery image viewer"><div class="gallery-modal" role="document"><div class="modal-top"><span class="modal-count">01 / 21</span><button class="modal-close" type="button" aria-label="Close gallery">×</button></div><div class="modal-image-wrap"><button class="modal-prev" type="button" aria-label="Previous photo">‹</button><img alt="Expanded gallery photograph" decoding="async"/><button class="modal-next" type="button" aria-label="Next photo">›</button></div><div class="modal-caption"></div></div></div>
-</main>
-<footer class="footer"><div class="container">
-<div class="footer-grid">
-<div><a class="logo" href="index.html"><img src="assets/krss-emblem.webp" alt="KRSS logo" width="54" height="54" loading="lazy"/><span><strong>KNIGHT RIDERS</strong><small>SAFETY SOLUTIONS</small></span></a>
-<p style="margin-top:20px">Industrial protection and security solutions — security services, facility management and fire fighting, led by retired police and para-military officers.</p>
-<p class="footer-badges">PSARA Licensed · MSME Registered · Approved by Multi-State Governments</p></div>
-<div><h4>Explore</h4><div class="footer-links"><a href="index.html">Home</a><a href="about.html">About Us</a><a href="about.html#clients">Our Clients</a><a href="gallery.html">Gallery</a><a href="contact.html">Contact</a></div></div>
-<div><h4>Our Services</h4><div class="footer-links"><a href="security.html">Security Services</a><a href="security.html#guard-training">Guard Training</a><a href="security.html#electronic">Electronic Systems &amp; Operators</a><a href="fire-safety.html#training">Fire Safety Training</a><a href="fire-safety.html#ert">Emergency Response Team</a><a href="facility.html">Facility Management</a></div></div>
-<div><h4>Get in Touch</h4><div class="footer-links footer-contact">
-<a href="mailto:sales@krss.co.in">✉&nbsp; sales@krss.co.in</a>
-<a href="tel:+919004260085">☎&nbsp; +91 90042 60085 <small>(CEO)</small></a>
-<a href="tel:+919769132915">☎&nbsp; +91 97691 32915 <small>(COO)</small></a>
-<span>⌖&nbsp; Niharika, Thane (West), Maharashtra</span></div></div>
-</div>
-<div class="footer-bottom"><span>© <span id="year">2026</span> Knight Riders Safety Solutions. All rights reserved.</span><span>Looking forward to an opportunity to serve you.</span></div>
-</div></footer>
-<a class="float-contact" href="https://wa.me/919004260085?text=Hello%20KRSS%2C%20I%20would%20like%20to%20enquire%20about%20your%20services." aria-label="Enquire on WhatsApp" target="_blank" rel="noopener noreferrer">✆</a>
-<script src="script.js" defer></script>
-<script>document.getElementById('year').textContent=new Date().getFullYear()</script>
+
+  <a class="skip-to-content" href="#main-content">
+    Skip to main content
+  </a>
+
+  <!-- TOP BAR -->
+
+  <div class="topbar">
+    <div class="container">
+      <div>
+        ✉&nbsp;
+        <a href="mailto:sales@krss.co.in">sales@krss.co.in</a>
+        &nbsp;·&nbsp; Thane (West), Maharashtra
+      </div>
+
+      <div>
+        Industrial Protection &amp; Security Solutions
+        &nbsp;✦&nbsp;
+        <a href="tel:+919004260085">+91 90042 60085</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+
+  <header class="header">
+    <div class="container navwrap">
+
+      <a class="logo" href="index.html" aria-label="KRSS Home">
+        <img
+          src="assets/krss-emblem.webp"
+          alt="Knight Riders Safety Solutions logo"
+          width="54"
+          height="54"
+        >
+        <span>
+          <strong>KNIGHT RIDERS</strong>
+          <small>SAFETY SOLUTIONS · KRSS</small>
+        </span>
+      </a>
+
+      <nav
+        class="navlinks"
+        id="main-navigation"
+        aria-label="Main navigation"
+      >
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="security.html">Security</a>
+        <a href="facility.html">Facility Management</a>
+        <a href="fire-safety.html">Fire Safety</a>
+        <a
+          href="gallery.html"
+          class="active"
+          aria-current="page"
+        >Gallery</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <a class="btn btn-gold" href="contact.html">
+        Get a Quote ↗
+      </a>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        aria-controls="main-navigation"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >☰</button>
+
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <!-- GALLERY HERO -->
+
+    <section class="editorial-hero hero-gallery">
+      <div class="container editorial-shell">
+
+        <div class="editorial-copy">
+
+          <div class="hero-index">
+            <span class="index-line"></span>
+            05 / OUR WORK IN ACTION
+          </div>
+
+          <div class="editorial-kicker">
+            REAL TEAMS. REAL TRAINING.
+          </div>
+
+          <h1>
+            A closer look<br>
+            <em>at KRSS in action.</em>
+          </h1>
+
+          <p>
+            Moments from guard training, fire safety
+            drills, emergency response and facility operations.
+          </p>
+
+          <div class="editorial-actions">
+            <a class="btn btn-gold" href="#gallery-collection">
+              View Photo Collection
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <div class="hero-chips">
+            <span>Guard training</span>
+            <span>Fire &amp; ERT drills</span>
+            <span>Facility teams</span>
+          </div>
+
+        </div>
+
+        <div class="editorial-visual">
+          <img
+            src="assets/training-group.png"
+            alt="KRSS personnel at a training activity"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+          >
+
+          <div class="photo-tag">
+            <span class="photo-tag-dot"></span>
+            KNIGHT RIDERS SAFETY SOLUTIONS
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PHOTO AND VIDEO COLLECTION -->
+
+    <section class="section" id="gallery-collection">
+      <div class="container">
+
+        <div class="section-title center reveal">
+          <div class="eyebrow">A Closer Look</div>
+          <h2>People. Practice. Protection.</h2>
+          <p>Explore our photographs and videos.</p>
+        </div>
+
+        <!-- =====================================
+             FILTERS - NEW VIDEOS BUTTON
+        ===================================== -->
+
+        <div
+          class="gallery-filterbar"
+          role="group"
+          aria-label="Filter gallery"
+        >
+
+          <button
+            class="filter-pill active"
+            type="button"
+            data-filter="all"
+            aria-pressed="true"
+          >All Photos</button>
+
+          <button
+            class="filter-pill"
+            type="button"
+            data-filter="training"
+            aria-pressed="false"
+          >Training</button>
+
+          <button
+            class="filter-pill"
+            type="button"
+            data-filter="fire"
+            aria-pressed="false"
+          >Fire &amp; Response</button>
+
+          <button
+            class="filter-pill"
+            type="button"
+            data-filter="security"
+            aria-pressed="false"
+          >Security</button>
+
+          <button
+            class="filter-pill"
+            type="button"
+            data-filter="facility"
+            aria-pressed="false"
+          >Facility Teams</button>
+
+          <button
+            class="filter-pill"
+            type="button"
+            data-filter="videos"
+            aria-pressed="false"
+          >Videos</button>
+
+        </div>
+
+        <p class="gallery-count" aria-live="polite"></p>
+
+        <!-- =====================================
+             PHOTO GRID + VIDEO FILTER CARD
+        ===================================== -->
+
+        <div class="gallery-masonry">
+
+          <!-- PHOTO 01 -->
+          <button class="gallery-tile reveal"
+            type="button"
+            data-category="training"
+            aria-label="View Guard training">
+            <img
+              src="assets/guard-training.webp"
+              alt="Trainer briefing KRSS guards on patrolling duty"
+              loading="lazy"
+              decoding="async"
+            >
+            <span class="gallery-tile-caption">
+              <span>TRAINING</span>
+              <strong>Guard training</strong>
+            </span>
+          </button>
+
+          <!-- PHOTO 02 -->
+          <button class="gallery-tile reveal"
+            type="button"
+            data-category="security"
+            aria-label="View Flag-hoisting ceremony">
+            <img
+              src="assets/officers-salute.png"
+              alt="KRSS officers saluting at a flag-hoisting ceremony"
+              loading="lazy"
+              decoding="async"
+            >
+            <span class="gallery-tile-caption">
+              <span>SECURITY</span>
+              <strong>Flag-hoisting ceremony</strong>
+            </span>
+          </button>
+
+          <!-- PHOTO 03 -->
+          <button class="gallery-tile reveal"
+            type="button"
+            data-category="security"
+            aria-label="View Security team">
+            <img
+              src="assets/parade.webp"
+              alt="KRSS security team on parade"
+              loading="lazy"
+              decoding="async"
+            >
+            <span class="gallery-tile-caption">
+              <span>SECURITY</span>
+              <strong>Security team</strong>
+            </span>
+          </button>
+
+          <!-- PHOTO 04 -->
+          <button class="gallery-tile reveal"
+            type="button"
+            data-category="facility"
+            aria-label="View Housekeeping">
+            <img
+              src="assets/profile-housekeeping.png"
+              alt="Housekeeping staff at work"
+              loading="lazy"
+              decoding="async"
+            >
+            <span class="gallery-tile-caption">
+              <span>FACILITY</span>
+              <strong>Housekeeping</strong>
+            </span>
+          </button>
+
+          <!-- PHOTO 05 -->
+          <button class="gallery-tile reveal"
+            type="button"
+            data-category="training"
+            aria-label="View Classroom session">
+            <img
+              src="assets/guard-classroom.webp"
+              alt="KRSS classroom training on duty scenarios"
+              loading="lazy"
+              decoding="async"
+            >
+            <span class="gallery-tile-caption">
+              <span>TRAINING</span>
+              <strong>Classroom session</strong>
+            </span>
+          </button>
+
+          <!-- PHOTO 06 -->
+          <button class="gallery-tile reveal"
+            type="button"
+            data-category="fire"
+            aria-label="View Extinguisher drill">
+            <img
+              src="assets/fire-extinguisher.webp"
+              alt="Fire extinguisher practice"
+              loading="lazy"
+              decoding="async"
+            >
+            <span class="gallery-tile-caption">
+              <span>FIRE &amp; RESPONSE</span>
+              <strong>Extinguisher drill</strong>
+            </span>
+          </button>
+
+          <!-- PHOTO 07 -->
+          <button class="gallery-tile reveal"
+            type="button"
+            data-category="training"
+            aria-label="View SOP briefing">
+            <img
+              src="assets/guard-sop-briefing.webp"
+              alt="SOP briefing for the KRSS on-ground team"
+              loading="lazy"
+              decoding="async"
+            >
+            <span class="gallery-tile-caption">
+              <span>TRAINING</span>
+              <strong>SOP briefing</strong>
+            </span>
+          </button>
+
+          <!-- PHOTO 08 -->
+          <button class="gallery-tile reveal"
+            type="button"
+            data-category="fire"
+            aria-label="View Emergency Response Team">
+            <img
+              src="assets/ert-team.png"
+              alt="KRSS Emergency Response Team fire and rescue drill"
+              loading="lazy"
+              decoding="async"
+            >
+            <span class="gallery-tile-caption">
+              <span>FIRE &amp; RESPONSE</span>
+              <strong>Emergency Response Team</strong>
+            </span>
+          </button>
+
+          <!-- PHOTO 09 -->
+          <button class="gallery-tile reveal"
+            type="button"
+            data-category="training"
+            aria-label="View Field training">
+            <img
+              src="assets/outdoor-training.webp"
+              alt="Outdoor operational training"
+              loading="lazy"
+              decoding="async"
+            >
+            <span class="gallery-tile-caption">
+              <span>TRAINING</span>
+              <strong>Field training</strong>
+            </span>
+          </button>
+
+          <!-- PHOTO 10 -->
+          <button class="gallery-tile reveal"
+            type="button"
+            data-category="facility"
+            aria-label="View Electrician">
+            <img
+              src="assets/profile-electrician.webp"
+              alt="Electrical maintenance technician"
+              loading="lazy"
+              decoding="async"
+            >
+            <span class="gallery-tile-caption">
+              <span>FACILITY</span>
+              <strong>Electrician</strong>
+            </span>
+          </button>
+
+          <!-- PHOTO 11 -->
+          <button class="gallery-tile reveal"
+            type="button"
+            data-category="fire"
+            aria-label="View Fire response">
+            <img
+              src="assets/fire-field.webp"
+              alt="Fire safety field training"
+              loading="lazy"
+              decoding="async"
+            >
+            <span class="gallery-tile-caption">
+              <span>FIRE &amp; RESPONSE</span>
+              <strong>Fire response</strong>
+            </span>
+          </button>
+
+          <!-- PHOTO 12 -->
+          <button class="gallery-tile reveal"
+            type="button"
+            data-category="security"
+            aria-label="View Operational drill">
+            <img
+              src="assets/team-drill.webp"
+              alt="KRSS team drill"
+              loading="lazy"
+              decoding="async"
+            >
+            <span class="gallery-tile-caption">
+              <span>SECURITY</span>
+              <strong>Operational drill</strong>
+            </span>
+          </button>
+
+          <!-- PHOTO 13 -->
+          <button class="gallery-tile reveal"
+            type="button"
+            data-category="facility"
+            aria-label="View HVAC technician">
+            <img
+              src="assets/profile-hvac.webp"
+              alt="HVAC technician servicing an AC unit"
+              loading="lazy"
+              decoding="async"
+            >
+            <span class="gallery-tile-caption">
+              <span>FACILITY</span>
+              <strong>HVAC technician</strong>
+            </span>
+          </button>
+
+          <!-- PHOTO 14 -->
+          <button class="gallery-tile reveal"
+            type="button"
+            data-category="fire"
+            aria-label="View Emergency response">
+            <img
+              src="assets/evacuation.webp"
+              alt="Emergency response activity"
+              loading="lazy"
+              decoding="async"
+            >
+            <span class="gallery-tile-caption">
+              <span>FIRE &amp; RESPONSE</span>
+              <strong>Emergency response</strong>
+            </span>
+          </button>
+
+          <!-- PHOTO 15 -->
+          <button class="gallery-tile reveal"
+            type="button"
+            data-category="security"
+            aria-label="View Electronic monitoring">
+            <img
+              src="assets/profile-monitoring.png"
+              alt="Electronic CCTV monitoring operations"
+              loading="lazy"
+              decoding="async"
+            >
+            <span class="gallery-tile-caption">
+              <span>SECURITY</span>
+              <strong>Electronic monitoring</strong>
+            </span>
+          </button>
+
+          <!-- PHOTO 16 -->
+          <button class="gallery-tile reveal"
+            type="button"
+            data-category="training"
+            aria-label="View On-site briefing">
+            <img
+              src="assets/safety-briefing.webp"
+              alt="Classroom and on-site safety briefing"
+              loading="lazy"
+              decoding="async"
+            >
+            <span class="gallery-tile-caption">
+              <span>TRAINING</span>
+              <strong>On-site briefing</strong>
+            </span>
+          </button>
+
+          <!-- PHOTO 17 -->
+          <button class="gallery-tile reveal"
+            type="button"
+            data-category="facility"
+            aria-label="View Gardening">
+            <img
+              src="assets/profile-gardener.png"
+              alt="Gardener tending a flower bed"
+              loading="lazy"
+              decoding="async"
+            >
+            <span class="gallery-tile-caption">
+              <span>FACILITY</span>
+              <strong>Gardening</strong>
+            </span>
+          </button>
+
+          <!-- PHOTO 18 -->
+          <button class="gallery-tile reveal"
+            type="button"
+            data-category="fire"
+            aria-label="View Fire safety">
+            <img
+              src="assets/fire-training.webp"
+              alt="Fire safety training session"
+              loading="lazy"
+              decoding="async"
+            >
+            <span class="gallery-tile-caption">
+              <span>FIRE &amp; RESPONSE</span>
+              <strong>Fire safety</strong>
+            </span>
+          </button>
+
+          <!-- PHOTO 19 -->
+          <button class="gallery-tile reveal"
+            type="button"
+            data-category="training"
+            aria-label="View Team training">
+            <img
+              src="assets/training-group.png"
+              alt="Team training programme"
+              loading="lazy"
+              decoding="async"
+            >
+            <span class="gallery-tile-caption">
+              <span>TRAINING</span>
+              <strong>Team training</strong>
+            </span>
+          </button>
+
+          <!-- PHOTO 20 -->
+          <button class="gallery-tile reveal"
+            type="button"
+            data-category="security"
+            aria-label="View Guards on duty">
+            <img
+              src="assets/security-team.png"
+              alt="KRSS uniformed guards"
+              loading="lazy"
+              decoding="async"
+            >
+            <span class="gallery-tile-caption">
+              <span>SECURITY</span>
+              <strong>Guards on duty</strong>
+            </span>
+          </button>
+
+          <!-- ====================================
+               VIDEO 01 - APPEARS ONLY ON VIDEOS
+               FILTER, NOT IN PHOTO LIGHTBOX
+          ==================================== -->
+
+          <div
+            class="krss-gallery-video-tile"
+            data-category="videos"
+            hidden
+          >
+            <video
+              id="krss-filter-video"
+              src="assets/video.mp4"
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              controls
+              aria-label="KRSS Security in Action video"
+            ></video>
+
+            <div class="gallery-tile-caption">
+              <span>VIDEO / SECURITY OPERATIONS</span>
+              <strong>KRSS Security in Action</strong>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- EXISTING PHOTO LIGHTBOX -->
+
+    <div
+      class="lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Gallery image viewer"
+    >
+      <div class="gallery-modal" role="document">
+
+        <div class="modal-top">
+          <span class="modal-count">01 / 20</span>
+
+          <button
+            class="modal-close"
+            type="button"
+            aria-label="Close gallery"
+          >×</button>
+        </div>
+
+        <div class="modal-image-wrap">
+
+          <button
+            class="modal-prev"
+            type="button"
+            aria-label="Previous photo"
+          >‹</button>
+
+          <img
+            alt="Expanded gallery photograph"
+            decoding="async"
+          >
+
+          <button
+            class="modal-next"
+            type="button"
+            aria-label="Next photo"
+          >›</button>
+
+        </div>
+
+        <div class="modal-caption"></div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer class="footer">
+    <div class="container">
+
+      <div class="footer-grid">
+
+        <div>
+          <a class="logo" href="index.html">
+            <img
+              src="assets/krss-emblem.webp"
+              alt="KRSS logo"
+              width="54"
+              height="54"
+              loading="lazy"
+            >
+            <span>
+              <strong>KNIGHT RIDERS</strong>
+              <small>SAFETY SOLUTIONS</small>
+            </span>
+          </a>
+
+          <p style="margin-top:20px">
+            Industrial protection and security solutions —
+            security services, facility management and fire fighting,
+            led by retired police and para-military officers.
+          </p>
+
+          <p class="footer-badges">
+            PSARA Licensed · MSME Registered ·
+            Approved by Multi-State Governments
+          </p>
+        </div>
+
+        <div>
+          <h4>Explore</h4>
+          <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="about.html#clients">Our Clients</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="contact.html">Contact</a>
+          </div>
+        </div>
+
+        <div>
+          <h4>Our Services</h4>
+          <div class="footer-links">
+            <a href="security.html">Security Services</a>
+            <a href="security.html#guard-training">Guard Training</a>
+            <a href="security.html#electronic">
+              Electronic Systems &amp; Operators
+            </a>
+            <a href="fire-safety.html#training">
+              Fire Safety Training
+            </a>
+            <a href="fire-safety.html#ert">
+              Emergency Response Team
+            </a>
+            <a href="facility.html">
+              Facility Management
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h4>Get in Touch</h4>
+          <div class="footer-links footer-contact">
+            <a href="mailto:sales@krss.co.in">
+              ✉&nbsp; sales@krss.co.in
+            </a>
+            <a href="tel:+919004260085">
+              ☎&nbsp; +91 90042 60085 <small>(CEO)</small>
+            </a>
+            <a href="tel:+919769132915">
+              ☎&nbsp; +91 97691 32915 <small>(COO)</small>
+            </a>
+            <span>
+              ⌖&nbsp; Niharika, Thane (West), Maharashtra
+            </span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <span>
+          © <span id="year">2026</span>
+          Knight Riders Safety Solutions. All rights reserved.
+        </span>
+        <span>
+          Looking forward to an opportunity to serve you.
+        </span>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- WHATSAPP -->
+
+  <a
+    class="float-contact"
+    href="https://wa.me/919004260085?text=Hello%20KRSS%2C%20I%20would%20like%20to%20enquire%20about%20your%20services."
+    aria-label="Enquire on WhatsApp"
+    target="_blank"
+    rel="noopener noreferrer"
+  >✆</a>
+
+  <!-- ORIGINAL WEBSITE SCRIPT -->
+  <script src="script.js?v=krss-video-filter-1" defer></script>
+
+  <!-- ========================================
+       GALLERY FILTER WITH VIDEO SUPPORT
+
+       Captures filter clicks so the original
+       photo-filter handler does not conflict.
+       Original photo lightbox remains intact.
+  ======================================== -->
+
+  <script>
+    (() => {
+      "use strict";
+
+      const filterBar = document.querySelector(
+        ".gallery-filterbar"
+      );
+
+      const gallery = document.querySelector(
+        ".gallery-masonry"
+      );
+
+      const photoTiles = Array.from(
+        document.querySelectorAll(
+          ".gallery-masonry > .gallery-tile"
+        )
+      );
+
+      const videoTile = document.querySelector(
+        ".krss-gallery-video-tile"
+      );
+
+      const video = document.getElementById(
+        "krss-filter-video"
+      );
+
+      const count = document.querySelector(
+        ".gallery-count"
+      );
+
+      if (!filterBar || !gallery || !videoTile || !video) {
+        return;
+      }
+
+      const buttons = Array.from(
+        filterBar.querySelectorAll(
+          ".filter-pill[data-filter]"
+        )
+      );
+
+      let currentFilter = "all";
+
+      function syncVideo() {
+        if (
+          currentFilter === "videos" &&
+          !document.hidden
+        ) {
+          video.muted = true;
+          video.play().catch(() => {
+            // Browser might block autoplay.
+            // Native controls remain available.
+          });
+        } else {
+          video.pause();
+        }
+      }
+
+      function applyFilter(category) {
+        currentFilter = category;
+
+        const showingVideos = category === "videos";
+        let visiblePhotos = 0;
+
+        /* Photo category filtering */
+        photoTiles.forEach((tile) => {
+          const show =
+            category === "all" ||
+            (!showingVideos &&
+              tile.dataset.category === category);
+
+          tile.hidden = !show;
+          tile.style.display = show ? "" : "none";
+
+          if (show) visiblePhotos++;
+        });
+
+        /* Video category filtering */
+        videoTile.hidden = !showingVideos;
+
+        gallery.classList.toggle(
+          "krss-show-videos",
+          showingVideos
+        );
+
+        /* Selected filter appearance */
+        buttons.forEach((button) => {
+          const active =
+            button.dataset.filter === category;
+
+          button.classList.toggle("active", active);
+          button.setAttribute(
+            "aria-pressed",
+            String(active)
+          );
+        });
+
+        if (count) {
+          count.textContent = showingVideos
+            ? "1 video"
+            : visiblePhotos +
+              (visiblePhotos === 1
+                ? " photograph"
+                : " photographs");
+        }
+
+        syncVideo();
+      }
+
+      /*
+       Capture clicks before legacy photo-filter
+       listeners run. This prevents competing
+       filtering on the same gallery.
+      */
+      filterBar.addEventListener(
+        "click",
+        (event) => {
+          const button = event.target.closest(
+            ".filter-pill[data-filter]"
+          );
+
+          if (!button || !filterBar.contains(button)) {
+            return;
+          }
+
+          event.preventDefault();
+          event.stopPropagation();
+
+          applyFilter(button.dataset.filter);
+        },
+        true
+      );
+
+      document.addEventListener(
+        "visibilitychange",
+        syncVideo
+      );
+
+      video.addEventListener("error", () => {
+        console.error(
+          "KRSS gallery video failed to load:",
+          video.currentSrc
+        );
+      });
+
+      /* Start on All Photos */
+      applyFilter("all");
+
+      const year = document.getElementById("year");
+      if (year) {
+        year.textContent = new Date().getFullYear();
+      }
+    })();
+  </script>
+
 </body>
 </html>

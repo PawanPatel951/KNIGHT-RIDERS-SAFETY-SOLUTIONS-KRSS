@@ -1,108 +1,1471 @@
-<!DOCTYPE html>
 
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width,initial-scale=1" name="viewport"/>
-<meta content="Knight Riders Safety Solutions (KRSS): PSARA-licensed security services, facility management, fire safety training, emergency response and electronic security systems in Maharashtra." name="description"/>
-<meta content="#0b1941" name="theme-color"/>
-<meta content="light" name="color-scheme"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<meta name="description" content="Knight Riders Safety Solutions (KRSS): PSARA-licensed security services, facility management, fire safety training, emergency response and electronic security systems in Maharashtra.">
+<meta name="theme-color" content="#0b1941">
+<meta name="color-scheme" content="light">
+
 <title>Knight Riders Safety Solutions | Security, Facility Management &amp; Fire Safety</title>
-<link href="assets/krss-emblem.webp" rel="icon" type="image/png"/>
-<link href="assets/krss-emblem.webp" rel="apple-touch-icon"/>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link href="style.css?v=krss-auto-4" rel="stylesheet"/>
+
+<link rel="icon" type="image/webp" href="assets/krss-emblem.webp">
+<link rel="apple-touch-icon" href="assets/krss-emblem.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="style.css?v=krss-nine-20261201-fix2">
+<link rel="stylesheet" href="style.css?v=krss-slider-fixed-2">
+
+<style>
+/* ============================================
+   KRSS HOME - 9 LOGO AUTOMATIC CLIENT SLIDER
+   Scoped styles to avoid old CSS conflicts
+============================================ */
+
+.krss-nine-section {
+  width: 100%;
+  padding: 85px 0 75px;
+  background: #f8fafc;
+  overflow: hidden;
+}
+
+.krss-nine-heading {
+  max-width: 800px;
+  text-align: center;
+  margin: 0 auto 36px;
+}
+
+.krss-nine-heading .eyebrow {
+  justify-content: center;
+}
+
+.krss-nine-heading h2 {
+  color: #0b1941;
+  font-size: clamp(30px, 4vw, 49px);
+  margin-bottom: 16px;
+}
+
+.krss-nine-heading h2 span {
+  color: #b98b3d;
+}
+
+.krss-nine-heading p {
+  font-size: 15px;
+  line-height: 1.8;
+  color: #62718a;
+}
+
+/* Full browser width, one row only */
+
+.krss-nine-viewport {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.krss-nine-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+/* Track */
+
+.krss-nine-track {
+  display: flex;
+  flex-flow: row nowrap;
+  align-items: center;
+  width: max-content;
+  max-width: none;
+  gap: 0;
+  animation: krssNineAutoMove
+    var(--krss-nine-duration, 18s)
+    linear infinite;
+  will-change: transform;
+}
+
+/* Each identical group */
+
+.krss-nine-group {
+  display: flex;
+  flex-flow: row nowrap;
+  align-items: center;
+  flex: 0 0 auto;
+  width: max-content;
+  gap: 16px;
+  padding-right: 16px;
+}
+
+/* Logo cards */
+
+.krss-nine-logo {
+  flex: 0 0 180px;
+  width: 180px;
+  min-width: 180px;
+  height: 110px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 18px;
+  background: #fff;
+  border: 1px solid #e3e8f1;
+  border-radius: 14px;
+  box-shadow: 0 6px 22px rgba(11,25,65,.055);
+
+  transition:
+    border-color .25s ease,
+    box-shadow .25s ease;
+}
+
+.krss-nine-logo:hover {
+  border-color: #d3a551;
+  box-shadow: 0 12px 28px rgba(11,25,65,.12);
+}
+
+.krss-nine-logo img {
+  display: block;
+  width: 100%;
+  max-width: 150px;
+  max-height: 68px;
+  height: auto;
+  object-fit: contain;
+
+  /* Keep original company logo colors */
+  filter: none !important;
+  opacity: 1 !important;
+
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+/* Two equally sized groups make a seamless loop */
+
+@keyframes krssNineAutoMove {
+  from {
+    transform: translate3d(0,0,0);
+  }
+  to {
+    transform: translate3d(-50%,0,0);
+  }
+}
+
+/* Center button, no extra text or border */
+
+.krss-nine-footer {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 34px 20px 0;
+  margin: 0;
+  border: 0;
+}
+
+.krss-nine-footer .btn {
+  margin: 0 auto;
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+  .krss-nine-section {
+    padding: 65px 0;
+  }
+
+  .krss-nine-logo {
+    flex-basis: 155px;
+    width: 155px;
+    min-width: 155px;
+    height: 98px;
+    padding: 13px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .krss-nine-section {
+    padding: 55px 0;
+  }
+
+  .krss-nine-heading {
+    margin-bottom: 25px;
+  }
+
+  .krss-nine-heading h2 {
+    font-size: 29px;
+  }
+
+  .krss-nine-heading p {
+    font-size: 13px;
+  }
+
+  .krss-nine-group {
+    gap: 10px;
+    padding-right: 10px;
+  }
+
+  .krss-nine-logo {
+    flex: 0 0 135px;
+    width: 135px;
+    min-width: 135px;
+    height: 86px;
+    padding: 10px;
+    border-radius: 11px;
+  }
+
+  .krss-nine-logo img {
+    max-height: 55px;
+  }
+
+  .krss-nine-footer {
+    padding-top: 25px;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .krss-nine-track {
+    animation: none !important;
+    will-change: auto;
+  }
+
+  .krss-nine-viewport {
+    overflow-x: auto;
+  }
+
+  .krss-nine-group[aria-hidden="true"] {
+    display: none;
+  }
+}
+</style>
 </head>
+
 <body>
-<a class="skip-to-content" href="#main-content">Skip to main content</a>
-<div class="topbar"><div class="container"><div>✉  <a href="mailto:sales@krss.co.in">sales@krss.co.in</a>  ·  Thane (West), Maharashtra</div><div>Industrial Protection &amp; Security Solutions  ✦  <a href="tel:+919004260085">+91 90042 60085</a></div></div></div>
-<header class="header"><div class="container navwrap">
-<a aria-label="KRSS Home" class="logo" href="index.html"><img alt="Knight Riders Safety Solutions logo" height="54" src="assets/krss-emblem.webp" width="54"/><span><strong>KNIGHT RIDERS</strong><small>SAFETY SOLUTIONS · KRSS</small></span></a>
-<nav aria-label="Main navigation" class="navlinks" id="main-navigation"><a aria-current="page" class="active" href="index.html">Home</a><a href="about.html">About Us</a><a href="security.html">Security</a><a href="facility.html">Facility Management</a><a href="fire-safety.html">Fire Safety</a><a href="gallery.html">Gallery</a><a href="contact.html">Contact</a></nav>
-<a class="btn btn-gold" href="contact.html">Get a Quote ↗</a>
-<button aria-controls="main-navigation" aria-expanded="false" aria-label="Toggle navigation" class="menu-toggle" type="button">☰</button>
-</div></header>
-<main id="main-content">
-<section class="hero"><div class="hero-bg"></div><div class="container"><div class="hero-content">
-<div class="eyebrow light-eyebrow">Industrial Protection &amp; Security Solutions</div>
-<h1>Safeguarding what <span>matters most.</span></h1>
-<p>Security services, facility management and fire fighting — delivered by a trained, disciplined workforce and led by retired police and para-military officers.</p>
-<div class="hero-actions"><a class="btn btn-gold" href="contact.html">Request a Consultation ↗</a><a class="btn btn-outline" href="#services">Discover Our Services ↗</a></div>
-</div></div><div class="hero-mark">KRSS</div></section>
-<div class="trust-strip container"><div class="trust-inner"><div class="trust-item"><span class="trust-icon"><span aria-hidden="true" class="krss-icon" data-icon="shield-check"></span></span><span>PSARA Licensed</span></div><div class="trust-item"><span class="trust-icon"><span aria-hidden="true" class="krss-icon" data-icon="badge-check"></span></span><span>MSME Registered</span></div><div class="trust-item"><span class="trust-icon"><span aria-hidden="true" class="krss-icon" data-icon="users"></span></span><span>Retired Police &amp; Para-Military Officers</span></div><div class="trust-item"><span class="trust-icon"><span aria-hidden="true" class="krss-icon" data-icon="flag"></span></span><span>Approved by Multi-State Governments</span></div></div></div>
-<section class="section" id="services"><div class="container">
-<div class="section-title center reveal"><div class="eyebrow">What We Do</div><h2>Security. Facilities. Fire safety.</h2><p>Integrated protection and facility services from one dedicated partner — for corporate houses, commercial complexes and residential townships.</p></div>
-<div class="grid4">
-<article class="service-card reveal"><div class="photo"><img alt="KRSS uniformed security guards" decoding="async" loading="lazy" src="assets/security-team.png"/></div><div class="info"><h3>Security Services</h3><p>Trained, committed and disciplined guards and supervisors, backed by audits and mobile patrolling.</p><a class="text-link" href="security.html">Explore service →</a></div></article>
-<article class="service-card reveal"><div class="photo"><img alt="KRSS fire safety training session" decoding="async" loading="lazy" src="assets/ert-team.png"/></div><div class="info"><h3>Fire Safety &amp; ERT</h3><p>Fire safety training with live drills, and an Emergency Response Team ready for any emergency.</p><a class="text-link" href="fire-safety.html">Explore service →</a></div></article>
-<article class="service-card reveal"><div class="photo"><img alt="Operator monitoring CCTV screens" decoding="async" loading="lazy" src="assets/profile-monitoring.png"/></div><div class="info"><h3>Electronic Systems</h3><p>CCTV, baggage scanners, DFMD and HHMD — with trained operators and 24×7 monitoring.</p><a class="text-link" href="security.html#electronic">Explore service →</a></div></article>
-<article class="service-card reveal"><div class="photo"><img alt="Housekeeping staff at work" decoding="async" loading="lazy" src="assets/profile-housekeeping.png"/></div><div class="info"><h3>Facility Management</h3><p>Housekeeping, electricians, plumbers, HVAC, plant operators, gardening and pest control.</p><a class="text-link" href="facility.html">Explore service →</a></div></article>
-</div></div></section>
-<section class="section section-muted"><div class="container split">
-<div class="image-figure reveal"><img alt="KRSS security personnel on parade" decoding="async" loading="lazy" src="assets/KRSS Security Guard Flag Parade.png"/><div class="stamp"><b>360°</b>Safety &amp; security</div></div>
-<div class="reveal"><div class="eyebrow">Who We Are</div><h2>Protection with purpose. People at the centre.</h2>
-<p class="lead">A growing protection and safety organisation built on long-term relationships — developed and maintained through an inclusive, personal approach to every client.</p>
-<ul class="ticklist"><li>Founded by a former NCB &amp; CISF officer and a retired IPS officer</li><li>Trained, committed, motivated and disciplined workforce</li><li>Serving metro and tier-2 / tier-3 cities</li><li>Security, facility management and fire fighting under one partner</li></ul>
-<a class="btn btn-navy" href="about.html">Discover Our Story ↗</a></div>
-</div></section>
-<section class="section"><div class="container split">
-<div class="reveal"><div class="eyebrow">Training Programme</div><h2>Operational discipline, from the first briefing to daily oversight.</h2>
-<p class="lead">Training security personnel is an ongoing process. It begins with classroom training, followed by 72 hours of on-the-job training.</p>
-<p>KRSS conducts physical exercises and combat training daily before the day’s work begins, and members of the Emergency Response Team undergo regular fire-fighting and rescue drills.</p>
-<a class="btn btn-navy" href="security.html#guard-training">See Guard Training ↗</a></div>
-<div class="image-figure reveal"><img alt="KRSS security guard training session" decoding="async" loading="lazy" src="assets/safety-briefing.webp"/></div>
-</div></section>
-<div class="stats-band"><div class="container stats">
-<div class="stat reveal"><b>72 hrs</b><span>On-the-job training</span></div>
-<div class="stat reveal"><b>Daily</b><span>Physical &amp; combat drills</span></div>
-<div class="stat reveal"><b>ERT</b><span>Fire &amp; rescue trained</span></div>
-<div class="stat reveal"><b>24 × 7</b><span>365-day vigilance plan</span></div>
-</div></div>
-<section class="section"><div class="container">
-<div class="section-title center reveal"><div class="eyebrow">Why KRSS</div><h2>Forefront protection, every day</h2><p>High levels of security, with regular audits and monitoring of every property we serve.</p></div>
-<div class="grid4">
-<div class="feature reveal"><div class="f-icon"><span aria-hidden="true" class="krss-icon" data-icon="user-round-check"></span></div><h3>Trained Personnel</h3><p>Classroom training, 72 hours of OJT and briefings built on real duty scenarios.</p></div>
-<div class="feature reveal"><div class="f-icon"><span aria-hidden="true" class="krss-icon" data-icon="clipboard-check"></span></div><h3>Regular Security Audits</h3><p>Periodic audits at every property, with recommendations to improve security.</p></div>
-<div class="feature reveal"><div class="f-icon"><span aria-hidden="true" class="krss-icon" data-icon="moon"></span></div><h3>Night Checks &amp; Supervision</h3><p>Surprise and scheduled night checks, branch-head site visits and Area Officer reporting to HO.</p></div>
-<div class="feature reveal"><div class="f-icon"><span aria-hidden="true" class="krss-icon" data-icon="shield-alert"></span></div><h3>Emergency Preparedness</h3><p>An ERT trained in evacuation, first aid, rescue, fire-fighting and bomb-threat response.</p></div>
-</div></div></section>
-<section class="section training-showcase section-muted" id="training"><div class="container">
-<div class="section-head-row reveal"><div><div class="eyebrow">Training in Action</div><h2>Practice builds <span class="gold-text">preparedness.</span></h2><p>Guards briefed through real duty scenarios, not just paperwork — with live fire drills and daily readiness exercises.</p></div><a class="text-link" href="gallery.html">See the full gallery <span aria-hidden="true">↗</span></a></div>
-<div aria-label="KRSS training photographs" aria-roledescription="carousel" class="training-carousel" tabindex="0">
-<div class="training-viewport"><div class="training-track">
-<article aria-roledescription="slide" class="training-slide"><img alt="KRSS guards in a classroom training session" decoding="async" loading="lazy" src="assets/safety-briefing.webp"/><div class="training-overlay"><span>01 / GUARD TRAINING</span><h3>Briefed. Trained. Ready.</h3><p>Classroom sessions on patrolling, gate operations and duty scenarios.</p></div></article>
-<article aria-roledescription="slide" class="training-slide"><img alt="KRSS live fire extinguisher drill" decoding="async" loading="lazy" src="assets/fire-field.webp"/><div class="training-overlay"><span>02 / FIRE SAFETY</span><h3>Live fire drills.</h3><p>Classroom briefings and live drills for every guard on duty.</p></div></article>
-<article aria-roledescription="slide" class="training-slide"><img alt="KRSS emergency response and evacuation training" decoding="async" loading="lazy" src="assets/evacuation.webp"/><div class="training-overlay"><span>03 / EMERGENCY RESPONSE</span><h3>Always ready.</h3><p>Calm evacuation, first aid, rescue and fire extinguishing.</p></div></article>
-<article aria-roledescription="slide" class="training-slide"><img alt="KRSS personnel lined up during training" decoding="async" loading="lazy" src="assets/training-line.webp"/><div class="training-overlay"><span>04 / OPERATIONAL DISCIPLINE</span><h3>Readiness starts daily.</h3><p>Physical exercises and combat training before the day’s work begins.</p></div></article>
-</div></div>
-<div class="training-controls"><div class="training-progress"><span class="training-current">01</span><span class="progress-track"><span class="progress-fill"></span></span><span>04</span></div><div class="training-nav"><button aria-label="Previous training photo" class="training-prev">‹</button><button aria-label="Next training photo" class="training-next">›</button></div></div>
-</div></div></section>
-<!-- KRSS ONE ROW · ORIGINAL COLOUR · AUTO FLOW -->
-<section aria-labelledby="krss-clients-title" class="krss-static-clients" id="clients">
-<div class="container">
-<div class="krss-static-heading reveal"><div class="eyebrow">OUR CLIENT PORTFOLIO</div>
-<h2 id="krss-clients-title">Trusted partnerships.<span> Lasting confidence.</span></h2>
-<p>Building lasting relationships with organisations across infrastructure, real estate, manufacturing, logistics and commercial operations.</p></div>
-<div aria-label="Client organisations" class="krss-static-grid"><div class="krss-static-card"><img alt="Aditya Birla Group" decoding="async" height="66" loading="lazy" src="assets/client-logo-01.webp" width="150"/></div><div class="krss-static-card"><img alt="Larsen &amp; Toubro" decoding="async" height="66" loading="lazy" src="assets/client-logo-05.webp" width="150"/></div><div class="krss-static-card"><img alt="Lodha" decoding="async" height="66" loading="lazy" src="assets/client-logo-06.webp" width="150"/></div><div class="krss-static-card"><img alt="Sunteck" decoding="async" height="66" loading="lazy" src="assets/client-logo-09.webp" width="150"/></div><div class="krss-static-card"><img alt="Shapoorji Pallonji" decoding="async" height="66" loading="lazy" src="assets/client-logo-14.webp" width="150"/></div><div class="krss-static-card"><img alt="Mumbai Metro" decoding="async" height="66" loading="lazy" src="assets/client-logo-17.webp" width="150"/></div><div class="krss-static-card"><img alt="ESR" decoding="async" height="66" loading="lazy" src="assets/client-logo-02.webp" width="150"/></div><div class="krss-static-card"><img alt="Nippon Express" decoding="async" height="66" loading="lazy" src="assets/client-logo-03.webp" width="150"/></div><div class="krss-static-card"><img alt="Palava" decoding="async" height="66" loading="lazy" src="assets/client-logo-04.webp" width="150"/></div><div class="krss-static-card"><img alt="United Breweries" decoding="async" height="66" loading="lazy" src="assets/client-logo-07.webp" width="150"/></div><div class="krss-static-card"><img alt="Runwal" decoding="async" height="66" loading="lazy" src="assets/client-logo-08.webp" width="150"/></div><div class="krss-static-card"><img alt="Anil Eye Hospital" decoding="async" height="66" loading="lazy" src="assets/client-logo-10.webp" width="150"/></div><div class="krss-static-card"><img alt="KRSS client organisation" decoding="async" height="66" loading="lazy" src="assets/client-logo-11.webp" width="150"/></div><div class="krss-static-card"><img alt="KRSS client organisation" decoding="async" height="66" loading="lazy" src="assets/client-logo-12.webp" width="150"/></div><div class="krss-static-card"><img alt="KRSS client organisation" decoding="async" height="66" loading="lazy" src="assets/client-logo-13.webp" width="150"/></div><div class="krss-static-card"><img alt="KRSS client organisation" decoding="async" height="66" loading="lazy" src="assets/client-logo-15.webp" width="150"/></div><div class="krss-static-card"><img alt="KRSS client organisation" decoding="async" height="66" loading="lazy" src="assets/client-logo-16.webp" width="150"/></div><div class="krss-static-card"><img alt="KRSS client organisation" decoding="async" height="66" loading="lazy" src="assets/client-logo-18.webp" width="150"/></div><div class="krss-static-card"><img alt="KRSS client organisation" decoding="async" height="66" loading="lazy" src="assets/client-logo-19.webp" width="150"/></div><div class="krss-static-card"><img alt="KRSS client organisation" decoding="async" height="66" loading="lazy" src="assets/client-logo-20.webp" width="150"/></div><div class="krss-static-card"><img alt="KRSS client organisation" decoding="async" height="66" loading="lazy" src="assets/client-logo-21.webp" width="150"/></div></div><div class="krss-static-footer"><p><strong>✦ Built on responsibility.</strong> Reliable service, professional standards and long-term relationships.</p><a class="btn btn-navy" href="about.html#clients">Explore All Clients ↗</a></div></div></section>
-<section class="section section-muted"><div class="container"><div class="banner-cta reveal home-cta"><div><div class="eyebrow light-eyebrow">One partner. Multiple solutions.</div><h2>Security threat or any kind of emergency — you can always rely on us.</h2><p>Talk to us about security, facility management or fire safety for your premises.</p></div><a class="btn btn-gold" href="contact.html">Request a Consultation ↗</a></div></div></section>
-</main>
-<footer class="footer"><div class="container">
-<div class="footer-grid">
-<div><a class="logo" href="index.html"><img alt="KRSS logo" height="54" loading="lazy" src="assets/krss-emblem.webp" width="54"/><span><strong>KNIGHT RIDERS</strong><small>SAFETY SOLUTIONS</small></span></a>
-<p style="margin-top:20px">Industrial protection and security solutions — security services, facility management and fire fighting, led by retired police and para-military officers.</p>
-<p class="footer-badges">PSARA Licensed · MSME Registered · Approved by Multi-State Governments</p></div>
-<div><h4>Explore</h4><div class="footer-links"><a href="index.html">Home</a><a href="about.html">About Us</a><a href="about.html#clients">Our Clients</a><a href="gallery.html">Gallery</a><a href="contact.html">Contact</a></div></div>
-<div><h4>Our Services</h4><div class="footer-links"><a href="security.html">Security Services</a><a href="security.html#guard-training">Guard Training</a><a href="security.html#electronic">Electronic Systems &amp; Operators</a><a href="fire-safety.html#training">Fire Safety Training</a><a href="fire-safety.html#ert">Emergency Response Team</a><a href="facility.html">Facility Management</a></div></div>
-<div><h4>Get in Touch</h4><div class="footer-links footer-contact">
-<a href="mailto:sales@krss.co.in">✉  sales@krss.co.in</a>
-<a href="tel:+919004260085">☎  +91 90042 60085 <small>(CEO)</small></a>
-<a href="tel:+919769132915">☎  +91 97691 32915 <small>(COO)</small></a>
-<span>⌖  Niharika, Thane (West), Maharashtra</span></div></div>
+
+<a class="skip-to-content" href="#main-content">
+  Skip to main content
+</a>
+
+<!-- TOP BAR -->
+
+<div class="topbar">
+  <div class="container">
+
+    <div>
+      ✉
+      <a href="mailto:sales@krss.co.in">
+        sales@krss.co.in
+      </a>
+      · Thane (West), Maharashtra
+    </div>
+
+    <div>
+      Industrial Protection &amp; Security Solutions
+      ✦
+      <a href="tel:+919004260085">
+        +91 90042 60085
+      </a>
+    </div>
+
+  </div>
 </div>
-<div class="footer-bottom"><span>© <span id="year">2026</span> Knight Riders Safety Solutions. All rights reserved.</span><span>Looking forward to an opportunity to serve you.</span></div>
-</div></footer>
-<a aria-label="Enquire on WhatsApp" class="float-contact" href="https://wa.me/919004260085?text=Hello%20KRSS%2C%20I%20would%20like%20to%20enquire%20about%20your%20services." rel="noopener noreferrer" target="_blank">✆</a>
-<script defer="" src="script.js?v=krss-auto-4"></script>
-<script>document.getElementById('year').textContent=new Date().getFullYear()</script>
+
+<!-- NAVBAR -->
+
+<header class="header">
+  <div class="container navwrap">
+
+  
+<a class="logo krss-header-logo"
+   href="index.html"
+   aria-label="KRSS Home">
+
+  <img
+    src="assets/krss-emblem.webp"
+    alt="Knight Riders Safety Solutions logo"
+    width="58"
+    height="58"
+  >
+
+  <span class="krss-logo-text">
+    <strong>KNIGHT RIDERS</strong>
+    <small>SAFETY SOLUTIONS · KRSS</small>
+  </span>
+
+</a>
+
+
+    <nav class="navlinks"
+         id="main-navigation"
+         aria-label="Main navigation">
+
+      <a class="active" aria-current="page" href="index.html">
+        Home
+      </a>
+
+      <a href="about.html">About Us</a>
+      <a href="security.html">Security</a>
+      <a href="facility.html">Facility Management</a>
+      <a href="fire-safety.html">Fire Safety</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="contact.html">Contact</a>
+
+    </nav>
+
+    <a class="btn btn-gold" href="contact.html">
+      Get a Quote 
+    </a>
+
+    <button class="menu-toggle"
+            type="button"
+            aria-controls="main-navigation"
+            aria-expanded="false"
+            aria-label="Toggle navigation">
+      ☰
+    </button>
+
+  </div>
+</header>
+
+<main id="main-content">
+
+<!-- ============================================
+     01 HERO
+============================================ -->
+
+<section class="hero">
+  <div class="hero-bg"></div>
+
+  <div class="container">
+    <div class="hero-content">
+
+      <div class="eyebrow light-eyebrow">
+        Industrial Protection &amp; Security Solutions
+      </div>
+
+      <h1>
+        Safeguarding what
+        <span>matters most.</span>
+      </h1>
+
+      <p>
+        Security services, facility management and fire
+        fighting — delivered by a trained, disciplined
+        workforce and led by retired police and
+        para-military officers.
+      </p>
+
+      <div class="hero-actions">
+
+        <a class="btn btn-gold" href="contact.html">
+          Request a Consultation 
+        </a>
+
+        <a class="btn btn-outline" href="#services">
+          Discover Our Services 
+        </a>
+
+      </div>
+
+    </div>
+  </div>
+
+  <div class="hero-mark">KRSS</div>
+</section>
+
+
+<!-- ============================================
+     02 TRUST STRIP
+============================================ -->
+
+<div class="trust-strip container">
+  <div class="trust-inner">
+
+    <div class="trust-item">
+      <span class="trust-icon">
+        <span class="krss-icon"
+              data-icon="shield-check"
+              aria-hidden="true"></span>
+      </span>
+      <span>PSARA Licensed</span>
+    </div>
+
+    <div class="trust-item">
+      <span class="trust-icon">
+        <span class="krss-icon"
+              data-icon="badge-check"
+              aria-hidden="true"></span>
+      </span>
+      <span>MSME Registered</span>
+    </div>
+
+    <div class="trust-item">
+      <span class="trust-icon">
+        <span class="krss-icon"
+              data-icon="users"
+              aria-hidden="true"></span>
+      </span>
+      <span>Retired Police &amp; Para-Military Officers</span>
+    </div>
+
+    <div class="trust-item">
+      <span class="trust-icon">
+        <span class="krss-icon"
+              data-icon="flag"
+              aria-hidden="true"></span>
+      </span>
+      <span>Approved by Multi-State Governments</span>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ============================================
+     03 SERVICES
+============================================ -->
+
+<section class="section" id="services">
+  <div class="container">
+
+    <div class="section-title center reveal">
+      <div class="eyebrow">What We Do</div>
+
+      <h2>Security. Facilities. Fire safety.</h2>
+
+      <p>
+        Integrated protection and facility services
+        from one dedicated partner — for corporate houses,
+        commercial complexes and residential townships.
+      </p>
+    </div>
+
+    <div class="grid4">
+
+      <article class="service-card reveal">
+        <div class="photo">
+          <img src="assets/security-team.png"
+               alt="KRSS uniformed security guards"
+               loading="lazy" decoding="async">
+        </div>
+
+        <div class="info">
+          <h3>Security Services</h3>
+          <p>
+            Trained, committed and disciplined guards
+            and supervisors, backed by audits and
+            mobile patrolling.
+          </p>
+          <a class="text-link" href="security.html">
+            Explore service →
+          </a>
+        </div>
+      </article>
+
+      <article class="service-card reveal">
+        <div class="photo">
+          <img src="assets/ert-team.png"
+               alt="KRSS fire safety training session"
+               loading="lazy" decoding="async">
+        </div>
+
+        <div class="info">
+          <h3>Fire Safety &amp; ERT</h3>
+          <p>
+            Fire safety training with live drills,
+            and an Emergency Response Team ready
+            for any emergency.
+          </p>
+          <a class="text-link" href="fire-safety.html">
+            Explore service →
+          </a>
+        </div>
+      </article>
+
+      <article class="service-card reveal">
+        <div class="photo">
+          <img src="assets/profile-monitoring.png"
+               alt="Operator monitoring CCTV screens"
+               loading="lazy" decoding="async">
+        </div>
+
+        <div class="info">
+          <h3>Electronic Systems</h3>
+          <p>
+            CCTV, baggage scanners, DFMD and HHMD —
+            with trained operators and 24×7 monitoring.
+          </p>
+          <a class="text-link" href="security.html#electronic">
+            Explore service →
+          </a>
+        </div>
+      </article>
+
+      <article class="service-card reveal">
+        <div class="photo">
+          <img src="assets/profile-housekeeping.png"
+               alt="Housekeeping staff at work"
+               loading="lazy" decoding="async">
+        </div>
+
+        <div class="info">
+          <h3>Facility Management</h3>
+          <p>
+            Housekeeping, electricians, plumbers,
+            HVAC, plant operators, gardening
+            and pest control.
+          </p>
+          <a class="text-link" href="facility.html">
+            Explore service →
+          </a>
+        </div>
+      </article>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ============================================
+     04 WHO WE ARE
+============================================ -->
+
+<section class="section section-muted">
+  <div class="container split">
+
+    <div class="image-figure reveal">
+      <img
+        src="assets/KRSS Security Guard Flag Parade.png"
+        alt="KRSS security personnel on parade"
+        loading="lazy"
+        decoding="async">
+
+      <div class="stamp">
+        <b>360°</b>
+        Safety &amp; security
+      </div>
+    </div>
+
+    <div class="reveal">
+      <div class="eyebrow">Who We Are</div>
+
+      <h2>
+        Protection with purpose.
+        People at the centre.
+      </h2>
+
+      <p class="lead">
+        A growing protection and safety organisation
+        built on long-term relationships — developed
+        and maintained through an inclusive, personal
+        approach to every client.
+      </p>
+
+      <ul class="ticklist">
+        <li>
+          Founded by a former NCB &amp; CISF officer
+          and a retired IPS officer
+        </li>
+        <li>
+          Trained, committed, motivated and
+          disciplined workforce
+        </li>
+        <li>
+          Serving metro and tier-2 / tier-3 cities
+        </li>
+        <li>
+          Security, facility management and
+          fire fighting under one partner
+        </li>
+      </ul>
+
+      <a class="btn btn-navy" href="about.html">
+        Discover Our Story 
+      </a>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ============================================
+     05 TRAINING PROGRAMME
+============================================ -->
+
+<section class="section">
+  <div class="container split">
+
+    <div class="reveal">
+      <div class="eyebrow">Training Programme</div>
+
+      <h2>
+        Operational discipline, from the
+        first briefing to daily oversight.
+      </h2>
+
+      <p class="lead">
+        Training security personnel is an ongoing process.
+        It begins with classroom training, followed by
+        72 hours of on-the-job training.
+      </p>
+
+      <p>
+        KRSS conducts physical exercises and combat
+        training daily before the day’s work begins,
+        and members of the Emergency Response Team
+        undergo regular fire-fighting and rescue drills.
+      </p>
+
+      <a class="btn btn-navy"
+         href="security.html#guard-training">
+        See Guard Training 
+      </a>
+    </div>
+
+    <div class="image-figure reveal">
+      <img src="assets/safety-briefing.webp"
+           alt="KRSS security guard training session"
+           loading="lazy"
+           decoding="async">
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ============================================
+     06 STATS BAND
+============================================ -->
+
+<div class="stats-band">
+  <div class="container stats">
+
+    <div class="stat reveal">
+      <b>72 hrs</b>
+      <span>On-the-job training</span>
+    </div>
+
+    <div class="stat reveal">
+      <b>Daily</b>
+      <span>Physical &amp; combat drills</span>
+    </div>
+
+    <div class="stat reveal">
+      <b>ERT</b>
+      <span>Fire &amp; rescue trained</span>
+    </div>
+
+    <div class="stat reveal">
+      <b>24 × 7</b>
+      <span>365-day vigilance plan</span>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ============================================
+     07 WHY KRSS
+============================================ -->
+
+<section class="section">
+  <div class="container">
+
+    <div class="section-title center reveal">
+      <div class="eyebrow">Why KRSS</div>
+
+      <h2>Forefront protection, every day</h2>
+
+      <p>
+        High levels of security, with regular audits
+        and monitoring of every property we serve.
+      </p>
+    </div>
+
+    <div class="grid4">
+
+      <div class="feature reveal">
+        <div class="f-icon">
+          <span class="krss-icon"
+                data-icon="user-round-check"
+                aria-hidden="true"></span>
+        </div>
+        <h3>Trained Personnel</h3>
+        <p>
+          Classroom training, 72 hours of OJT
+          and briefings built on real duty scenarios.
+        </p>
+      </div>
+
+      <div class="feature reveal">
+        <div class="f-icon">
+          <span class="krss-icon"
+                data-icon="clipboard-check"
+                aria-hidden="true"></span>
+        </div>
+        <h3>Regular Security Audits</h3>
+        <p>
+          Periodic audits at every property,
+          with recommendations to improve security.
+        </p>
+      </div>
+
+      <div class="feature reveal">
+        <div class="f-icon">
+          <span class="krss-icon"
+                data-icon="moon"
+                aria-hidden="true"></span>
+        </div>
+        <h3>Night Checks &amp; Supervision</h3>
+        <p>
+          Surprise and scheduled night checks,
+          branch-head site visits and Area Officer
+          reporting to HO.
+        </p>
+      </div>
+
+      <div class="feature reveal">
+        <div class="f-icon">
+          <span class="krss-icon"
+                data-icon="shield-alert"
+                aria-hidden="true"></span>
+        </div>
+        <h3>Emergency Preparedness</h3>
+        <p>
+          An ERT trained in evacuation, first aid,
+          rescue, fire-fighting and bomb-threat response.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ==========================================
+     KRSS CINEMATIC SECURITY VIDEO SHOWCASE
+     Standalone section - Home Page
+========================================== -->
+
+<!-- KRSS CINEMATIC VIDEO SECTION -->
+
+<section
+  class="krss-cinematic-section"
+  id="security-in-action"
+  aria-labelledby="krss-cinematic-title"
+>
+  <div class="container">
+
+    <div class="krss-cinematic-card">
+
+      <!-- AUTOMATIC BACKGROUND VIDEO -->
+      <video
+        id="krss-cinematic-video"
+        class="krss-cinematic-video"
+        autoplay
+        muted
+        loop
+        playsinline
+        webkit-playsinline
+        preload="auto"
+        aria-label="KRSS on-site security operations"
+      >
+        <source
+          src="assets/video.mp4"
+          type="video/mp4"
+        >
+      </video>
+
+      <!-- LEFT NAVY GRADIENT -->
+      <div class="krss-cinematic-shade"></div>
+
+      <!-- LEFT CONTENT -->
+      <div class="krss-cinematic-content">
+
+        <div class="krss-cinematic-eyebrow">
+          <span class="krss-cinematic-line"></span>
+          KRSS / FIELD OPERATIONS
+        </div>
+
+        <h2 id="krss-cinematic-title">
+          Protection in
+          <br>
+          every <span>detail.</span>
+        </h2>
+
+        <p>
+          A closer look at our on-site security
+          operations, professional teams and the
+          environments entrusted to our care.
+        </p>
+
+            </div>
+
+      <!-- VIDEO INFORMATION -->
+      <div class="krss-cinematic-meta">
+        <span class="krss-cinematic-live-dot"></span>
+        SECURITY IN ACTION
+        
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- FULL VIDEO POPUP -->
+
+<div
+  class="krss-cinematic-modal"
+  id="krss-cinematic-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Watch KRSS Security in Action"
+  aria-hidden="true"
+>
+  <div class="krss-cinematic-modal-inner">
+
+    <button
+      type="button"
+      class="krss-cinematic-close"
+      id="krss-cinematic-close"
+      aria-label="Close video"
+    >
+      ×
+    </button>
+
+    <video
+      id="krss-cinematic-full-video"
+      controls
+      playsinline
+      preload="metadata"
+    >
+      <source
+        src="assets/video.mp4"
+        type="video/mp4"
+      >
+    </video>
+
+  </div>
+</div>
+
+
+<!-- ==========================================
+     KRSS MODERN TRAINING SHOWCASE
+     AUTO SLIDER / PREMIUM DESIGN
+========================================== -->
+
+<section class="section training-showcase" id="training">
+
+  <div class="container">
+
+    <div class="krss-training-heading reveal">
+
+      <div class="krss-training-heading-main">
+
+        <div class="eyebrow">TRAINING IN ACTION</div>
+
+        <h2>
+          Prepared for
+          <span class="gold-text">every situation.</span>
+        </h2>
+
+        <p>
+          Real-world drills, disciplined preparation
+          and hands-on training that build confidence
+          when it matters most.
+        </p>
+
+      </div>
+
+      <a class="krss-training-gallery-link" href="gallery.html">
+        Explore Training Gallery
+        <span aria-hidden="true"></span>
+      </a>
+
+    </div>
+
+
+    <div
+      class="training-carousel krss-training-premium"
+      aria-label="KRSS training photographs"
+      aria-roledescription="carousel"
+      tabindex="0"
+    >
+
+      <div class="training-viewport">
+
+        <div class="training-track">
+
+          <!-- SLIDE 01 -->
+
+          <article
+            class="training-slide"
+            aria-roledescription="slide"
+            aria-label="Slide 1 of 4"
+          >
+
+            <img
+              src="assets/safety-briefing.webp"
+              alt="KRSS security team training"
+              loading="lazy"
+              decoding="async"
+            >
+
+            <div class="krss-slide-top">
+              <span class="krss-slide-chip">
+                <span class="krss-chip-dot"></span>
+                KRSS TRAINING PROGRAMME
+              </span>
+            </div>
+
+            <div class="training-overlay">
+
+              <span class="krss-slide-index">
+                01 / SECURITY TRAINING
+              </span>
+
+              <h3>Ready for every duty.</h3>
+
+              <p>
+                Structured classroom sessions and practical
+                training for professional security operations.
+              </p>
+
+            </div>
+
+          </article>
+
+
+          <!-- SLIDE 02 -->
+
+          <article
+            class="training-slide"
+            aria-roledescription="slide"
+            aria-label="Slide 2 of 4"
+          >
+
+            <img
+              src="assets/fire-field.webp"
+              alt="KRSS live fire safety drill"
+              loading="lazy"
+              decoding="async"
+            >
+
+            <div class="krss-slide-top">
+              <span class="krss-slide-chip">
+                <span class="krss-chip-dot"></span>
+                HANDS-ON TRAINING
+              </span>
+            </div>
+
+            <div class="training-overlay">
+
+              <span class="krss-slide-index">
+                02 / FIRE SAFETY
+              </span>
+
+              <h3>Training that saves lives.</h3>
+
+              <p>
+                Live fire drills, extinguisher handling
+                and essential emergency safety procedures.
+              </p>
+
+            </div>
+
+          </article>
+
+
+          <!-- SLIDE 03 -->
+
+          <article
+            class="training-slide"
+            aria-roledescription="slide"
+            aria-label="Slide 3 of 4"
+          >
+
+            <img
+              src="assets/evacuation.webp"
+              alt="KRSS emergency evacuation training"
+              loading="lazy"
+              decoding="async"
+            >
+
+            <div class="krss-slide-top">
+              <span class="krss-slide-chip">
+                <span class="krss-chip-dot"></span>
+                EMERGENCY READINESS
+              </span>
+            </div>
+
+            <div class="training-overlay">
+
+              <span class="krss-slide-index">
+                03 / EMERGENCY RESPONSE
+              </span>
+
+              <h3>Prepared to respond.</h3>
+
+              <p>
+                Practical emergency response, evacuation
+                procedures and rescue readiness exercises.
+              </p>
+
+            </div>
+
+          </article>
+
+
+          <!-- SLIDE 04 -->
+
+          <article
+            class="training-slide"
+            aria-roledescription="slide"
+            aria-label="Slide 4 of 4"
+          >
+
+            <img
+              src="assets/training-line.webp"
+              alt="KRSS security personnel during training"
+              loading="lazy"
+              decoding="async"
+            >
+
+            <div class="krss-slide-top">
+              <span class="krss-slide-chip">
+                <span class="krss-chip-dot"></span>
+                OPERATIONAL EXCELLENCE
+              </span>
+            </div>
+
+            <div class="training-overlay">
+
+              <span class="krss-slide-index">
+                04 / DAILY DISCIPLINE
+              </span>
+
+              <h3>Discipline in action.</h3>
+
+              <p>
+                Daily readiness, physical exercises
+                and coordinated team preparation.
+              </p>
+
+            </div>
+
+          </article>
+
+        </div>
+
+      </div>
+
+
+      <!-- FLOATING SLIDER CONTROLS -->
+
+      <div class="training-controls">
+
+        <div class="training-progress">
+
+          <span class="training-current">01</span>
+
+          <span class="progress-track">
+            <span class="progress-fill"></span>
+          </span>
+
+          <span class="training-total">04</span>
+
+        </div>
+
+        <div class="training-nav">
+
+          <button
+            type="button"
+            class="training-prev"
+            aria-label="Previous training slide"
+          >
+            &#8592;
+          </button>
+
+          <button
+            type="button"
+            class="training-next"
+            aria-label="Next training slide"
+          >
+            &#8594;
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<!-- ============================================
+     09 CLIENT PORTFOLIO
+     9 ORIGINAL LOGOS
+     FULL WIDTH AUTOMATIC SLIDER
+============================================ -->
+
+<section
+  class="krss-nine-section"
+  id="clients"
+  aria-labelledby="krss-clients-title">
+
+  <!-- Heading -->
+
+  <div class="container">
+
+    <div class="krss-nine-heading reveal">
+
+      <div class="eyebrow">
+        OUR CLIENT PORTFOLIO
+      </div>
+
+      <h2 id="krss-clients-title">
+        Trusted partnerships.
+        <span>Lasting confidence.</span>
+      </h2>
+
+      <p>
+        Building lasting relationships with organisations
+        across infrastructure, real estate, manufacturing,
+        logistics and commercial operations.
+      </p>
+
+    </div>
+
+  </div>
+
+  <!-- Single-row logo slider -->
+
+  <div
+    class="krss-nine-viewport"
+    aria-label="Featured KRSS client organisations">
+
+    <div class="krss-nine-track" id="krss-nine-track">
+
+      <div
+        class="krss-nine-group"
+        id="krss-nine-original">
+
+        <!-- 01 -->
+        <div class="krss-nine-logo">
+          <img
+            src="assets/client-logo-01.webp"
+            alt="Aditya Birla Group"
+            width="150"
+            height="66"
+            loading="lazy"
+            decoding="async"
+            draggable="false">
+        </div>
+
+        <!-- 02 -->
+        <div class="krss-nine-logo">
+          <img
+            src="assets/client-logo-05.webp"
+            alt="Larsen &amp; Toubro"
+            width="150"
+            height="66"
+            loading="lazy"
+            decoding="async"
+            draggable="false">
+        </div>
+
+        <!-- 03 -->
+        <div class="krss-nine-logo">
+          <img
+            src="assets/client-logo-06.webp"
+            alt="Lodha"
+            width="150"
+            height="66"
+            loading="lazy"
+            decoding="async"
+            draggable="false">
+        </div>
+
+        <!-- 04 -->
+        <div class="krss-nine-logo">
+          <img
+            src="assets/client-logo-09.webp"
+            alt="Sunteck"
+            width="150"
+            height="66"
+            loading="lazy"
+            decoding="async"
+            draggable="false">
+        </div>
+
+        <!-- 05 -->
+        <div class="krss-nine-logo">
+          <img
+            src="assets/client-logo-14.webp"
+            alt="Shapoorji Pallonji"
+            width="150"
+            height="66"
+            loading="lazy"
+            decoding="async"
+            draggable="false">
+        </div>
+
+        <!-- 06 -->
+        <div class="krss-nine-logo">
+          <img
+            src="assets/client-logo-17.webp"
+            alt="Mumbai Metro"
+            width="150"
+            height="66"
+            loading="lazy"
+            decoding="async"
+            draggable="false">
+        </div>
+
+        <!-- 07 -->
+        <div class="krss-nine-logo">
+          <img
+            src="assets/client-logo-02.webp"
+            alt="ESR"
+            width="150"
+            height="66"
+            loading="lazy"
+            decoding="async"
+            draggable="false">
+        </div>
+
+        <!-- 08 -->
+        <div class="krss-nine-logo">
+          <img
+            src="assets/client-logo-03.webp"
+            alt="Nippon Express"
+            width="150"
+            height="66"
+            loading="lazy"
+            decoding="async"
+            draggable="false">
+        </div>
+
+        <!-- 09 -->
+        <div class="krss-nine-logo">
+          <img
+            src="assets/client-logo-04.webp"
+            alt="Palava"
+            width="150"
+            height="66"
+            loading="lazy"
+            decoding="async"
+            draggable="false">
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Center button -->
+
+  <div class="krss-nine-footer">
+
+    <a class="btn btn-navy" href="about.html#clients">
+      Explore All Clients 
+    </a>
+
+  </div>
+
+</section>
+
+
+<!-- ============================================
+     10 FINAL CTA
+============================================ -->
+
+<section class="section section-muted">
+  <div class="container">
+
+    <div class="banner-cta reveal home-cta">
+
+      <div>
+        <div class="eyebrow light-eyebrow">
+          One partner. Multiple solutions.
+        </div>
+
+        <h2>
+          Security threat or any kind of emergency —
+          you can always rely on us.
+        </h2>
+
+        <p>
+          Talk to us about security, facility management
+          or fire safety for your premises.
+        </p>
+      </div>
+
+      <a class="btn btn-gold" href="contact.html">
+        Request a Consultation 
+      </a>
+
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+
+<!-- ============================================
+     FOOTER
+============================================ -->
+
+<footer class="footer">
+  <div class="container">
+
+    <div class="footer-grid">
+
+      <div>
+
+        <a class="logo" href="index.html">
+
+          <img src="assets/krss-emblem.webp"
+               alt="KRSS logo"
+               width="54"
+               height="54"
+               loading="lazy">
+
+          <span>
+            <strong>KNIGHT RIDERS</strong>
+            <small>SAFETY SOLUTIONS</small>
+          </span>
+
+        </a>
+
+        <p style="margin-top:20px">
+          Industrial protection and security solutions —
+          security services, facility management and
+          fire fighting, led by retired police and
+          para-military officers.
+        </p>
+
+        <p class="footer-badges">
+          PSARA Licensed · MSME Registered ·
+          Approved by Multi-State Governments
+        </p>
+
+      </div>
+
+      <div>
+        <h4>Explore</h4>
+
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="about.html">About Us</a>
+          <a href="about.html#clients">Our Clients</a>
+          <a href="gallery.html">Gallery</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+
+      <div>
+        <h4>Our Services</h4>
+
+        <div class="footer-links">
+          <a href="security.html">Security Services</a>
+          <a href="security.html#guard-training">
+            Guard Training
+          </a>
+          <a href="security.html#electronic">
+            Electronic Systems &amp; Operators
+          </a>
+          <a href="fire-safety.html#training">
+            Fire Safety Training
+          </a>
+          <a href="fire-safety.html#ert">
+            Emergency Response Team
+          </a>
+          <a href="facility.html">
+            Facility Management
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <h4>Get in Touch</h4>
+
+        <div class="footer-links footer-contact">
+
+          <a href="mailto:sales@krss.co.in">
+            ✉ sales@krss.co.in
+          </a>
+
+          <a href="tel:+919004260085">
+            ☎ +91 90042 60085
+            <small>(CEO)</small>
+          </a>
+
+          <a href="tel:+919769132915">
+            ☎ +91 97691 32915
+            <small>(COO)</small>
+          </a>
+
+          <span>
+            ⌖ Niharika, Thane (West), Maharashtra
+          </span>
+
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+
+      <span>
+        © <span id="year">2026</span>
+        Knight Riders Safety Solutions.
+        All rights reserved.
+      </span>
+
+      <span>
+        Looking forward to an opportunity to serve you.
+      </span>
+
+    </div>
+
+  </div>
+</footer>
+
+
+<!-- WHATSAPP BUTTON -->
+
+<a
+  class="float-contact"
+  href="https://wa.me/919004260085?text=Hello%20KRSS%2C%20I%20would%20like%20to%20enquire%20about%20your%20services."
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Enquire on WhatsApp">
+  ✆
+</a>
+
+
+<!-- EXISTING WEBSITE JS -->
+
+<script src="script.js?v=krss-nine-20261201-fix2" defer></script>
+
+
+<!-- Logo slider is initialized once in script.js -->
+
 </body>
 </html>

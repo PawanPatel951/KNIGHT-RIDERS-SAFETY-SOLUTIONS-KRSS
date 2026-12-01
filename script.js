@@ -1,20 +1,28 @@
 
 /* =====================================================
-   KNIGHT RIDERS SAFETY SOLUTIONS
+   KNIGHT RIDERS SAFETY SOLUTIONS (KRSS)
    COMPLETE SCRIPT.JS
-   MOBILE MENU AUTO CLOSE + GOOGLE SHEETS
+   Navbar + Icons + Gallery + Training + Contact
+   + Working 9 Logo Automatic Slider
 ===================================================== */
 
-/* 01. STICKY HEADER */
+
+/* =====================================================
+   01. STICKY HEADER
+===================================================== */
+
 const header = document.querySelector(".header");
 
 window.addEventListener("scroll", () => {
-  header?.classList.toggle("scrolled", window.scrollY > 15);
+  header?.classList.toggle(
+    "scrolled",
+    window.scrollY > 15
+  );
 }, { passive: true });
 
 
 /* =====================================================
-   02. MOBILE NAVIGATION - AUTO CLOSE ON SCROLL
+   02. MOBILE NAVIGATION
 ===================================================== */
 
 const toggle = document.querySelector(".menu-toggle");
@@ -24,8 +32,10 @@ function closeMobileMenu() {
   if (!toggle || !links) return;
 
   links.classList.remove("open");
+
   toggle.setAttribute("aria-expanded", "false");
   toggle.setAttribute("aria-label", "Open navigation");
+
   toggle.textContent = "☰";
 }
 
@@ -35,10 +45,12 @@ toggle?.addEventListener("click", () => {
   const opened = links.classList.toggle("open");
 
   toggle.setAttribute("aria-expanded", String(opened));
+
   toggle.setAttribute(
     "aria-label",
     opened ? "Close navigation" : "Open navigation"
   );
+
   toggle.textContent = opened ? "✕" : "☰";
 });
 
@@ -46,7 +58,6 @@ document.querySelectorAll(".navlinks a").forEach(link => {
   link.addEventListener("click", closeMobileMenu);
 });
 
-/* Close menu when scrolling */
 let lastMenuScrollY = window.scrollY;
 
 window.addEventListener("scroll", () => {
@@ -60,7 +71,6 @@ window.addEventListener("scroll", () => {
   lastMenuScrollY = window.scrollY;
 }, { passive: true });
 
-/* Close menu on mobile swipe */
 let menuTouchY = null;
 
 links?.addEventListener("touchstart", event => {
@@ -71,6 +81,7 @@ links?.addEventListener("touchmove", event => {
   if (menuTouchY === null) return;
 
   const currentY = event.touches[0]?.clientY;
+
   if (currentY === undefined) return;
 
   if (Math.abs(currentY - menuTouchY) > 12) {
@@ -79,7 +90,6 @@ links?.addEventListener("touchmove", event => {
   }
 }, { passive: true });
 
-/* Close when clicking outside */
 document.addEventListener("click", event => {
   if (
     links &&
@@ -91,19 +101,17 @@ document.addEventListener("click", event => {
   }
 });
 
-/* Close on Escape */
 document.addEventListener("keydown", event => {
   if (event.key === "Escape") closeMobileMenu();
 });
 
-/* Close when switching to desktop */
 window.addEventListener("resize", () => {
-  if (window.innerWidth > 980) closeMobileMenu();
+  if (window.innerWidth > 800) closeMobileMenu();
 });
 
 
 /* =====================================================
-   03. SCROLL REVEAL ANIMATIONS
+   03. SCROLL REVEAL
 ===================================================== */
 
 if ("IntersectionObserver" in window) {
@@ -119,6 +127,7 @@ if ("IntersectionObserver" in window) {
   document.querySelectorAll(".reveal").forEach(el => {
     observer.observe(el);
   });
+
 } else {
   document.querySelectorAll(".reveal").forEach(el => {
     el.classList.add("visible");
@@ -127,7 +136,7 @@ if ("IntersectionObserver" in window) {
 
 
 /* =====================================================
-   04. OFFLINE SVG ICONS
+   04. SVG ICONS
 ===================================================== */
 
 const iconPaths = {
@@ -135,7 +144,7 @@ const iconPaths = {
     '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/>',
 
   "users":
-    '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+    '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 1 1 0 7.75"/>',
 
   "siren":
     '<path d="M7 18v-6a5 5 0 0 1 10 0v6M5 18h14v3H5zM12 2v2M4.93 5.93 6.34 7.34M19.07 5.93l-1.41 1.41M2 12h2M20 12h2"/>',
@@ -206,7 +215,10 @@ const carousel = document.querySelector(".training-carousel");
 
 if (carousel) {
   const track = carousel.querySelector(".training-track");
-  const slides = [...carousel.querySelectorAll(".training-slide")];
+  const slides = [
+    ...carousel.querySelectorAll(".training-slide")
+  ];
+
   const max = slides.length;
 
   let index = 0;
@@ -217,19 +229,28 @@ if (carousel) {
     const update = () => {
       track.style.transform = `translateX(-${index * 100}%)`;
 
-      const current = carousel.querySelector(".training-current");
-      const progress = carousel.querySelector(".progress-fill");
+      const current = carousel.querySelector(
+        ".training-current"
+      );
+
+      const progress = carousel.querySelector(
+        ".progress-fill"
+      );
 
       if (current) {
         current.textContent = String(index + 1).padStart(2, "0");
       }
 
       if (progress) {
-        progress.style.width = (100 * (index + 1) / max) + "%";
+        progress.style.width =
+          (100 * (index + 1) / max) + "%";
       }
 
       slides.forEach((slide, i) => {
-        slide.setAttribute("aria-hidden", String(i !== index));
+        slide.setAttribute(
+          "aria-hidden",
+          String(i !== index)
+        );
       });
     };
 
@@ -246,7 +267,10 @@ if (carousel) {
         carousel.dataset.inview === "true" &&
         !matchMedia("(prefers-reduced-motion: reduce)").matches
       ) {
-        timer = setInterval(() => go(index + 1), 5500);
+        timer = setInterval(
+          () => go(index + 1),
+          5500
+        );
       }
     };
 
@@ -263,9 +287,16 @@ if (carousel) {
       });
 
     carousel.addEventListener("keydown", e => {
-      if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+      if (
+        e.key === "ArrowLeft" ||
+        e.key === "ArrowRight"
+      ) {
         e.preventDefault();
-        go(index + (e.key === "ArrowRight" ? 1 : -1));
+
+        go(
+          index + (e.key === "ArrowRight" ? 1 : -1)
+        );
+
         restart();
       }
     });
@@ -277,7 +308,8 @@ if (carousel) {
     carousel.addEventListener("touchend", e => {
       if (touchStart === null) return;
 
-      const dx = e.changedTouches[0].clientX - touchStart;
+      const dx =
+        e.changedTouches[0].clientX - touchStart;
 
       if (Math.abs(dx) > 45) {
         go(index + (dx < 0 ? 1 : -1));
@@ -287,18 +319,33 @@ if (carousel) {
       touchStart = null;
     }, { passive: true });
 
-    carousel.addEventListener("mouseenter", () => clearInterval(timer));
+    carousel.addEventListener(
+      "mouseenter",
+      () => clearInterval(timer)
+    );
+
     carousel.addEventListener("mouseleave", restart);
-    carousel.addEventListener("focusin", () => clearInterval(timer));
+
+    carousel.addEventListener(
+      "focusin",
+      () => clearInterval(timer)
+    );
+
     carousel.addEventListener("focusout", restart);
 
-    document.addEventListener("visibilitychange", restart);
+    document.addEventListener(
+      "visibilitychange",
+      restart
+    );
 
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(entries => {
-        carousel.dataset.inview = String(entries[0].isIntersecting);
+        carousel.dataset.inview =
+          String(entries[0].isIntersecting);
+
         restart();
       }, { threshold: 0.15 }).observe(carousel);
+
     } else {
       carousel.dataset.inview = "true";
       restart();
@@ -313,8 +360,14 @@ if (carousel) {
    06. GALLERY FILTER + LIGHTBOX
 ===================================================== */
 
-const tiles = [...document.querySelectorAll(".gallery-tile")];
-const filterBtns = [...document.querySelectorAll(".filter-pill")];
+const tiles = [
+  ...document.querySelectorAll(".gallery-tile")
+];
+
+const filterBtns = [
+  ...document.querySelectorAll(".filter-pill")
+];
+
 const modal = document.querySelector(".lightbox");
 
 let activeTiles = tiles;
@@ -323,7 +376,8 @@ let previousFocus = null;
 
 function filterGallery(category) {
   activeTiles = tiles.filter(tile =>
-    category === "all" || tile.dataset.category === category
+    category === "all" ||
+    tile.dataset.category === category
   );
 
   tiles.forEach(tile => {
@@ -332,13 +386,21 @@ function filterGallery(category) {
 
   filterBtns.forEach(button => {
     const active = button.dataset.filter === category;
+
     button.classList.toggle("active", active);
-    button.setAttribute("aria-pressed", String(active));
+
+    button.setAttribute(
+      "aria-pressed",
+      String(active)
+    );
   });
 
   const count = document.querySelector(".gallery-count");
 
-  if (count) count.textContent = activeTiles.length + " photographs";
+  if (count) {
+    count.textContent =
+      activeTiles.length + " photographs";
+  }
 }
 
 filterBtns.forEach(button => {
@@ -351,10 +413,14 @@ function setModalPhoto() {
   if (!modal) return;
 
   const item = activeTiles[modalIndex];
+
   if (!item) return;
 
   const image = item.querySelector("img");
-  const modalImage = modal.querySelector(".modal-image-wrap img");
+
+  const modalImage = modal.querySelector(
+    ".modal-image-wrap img"
+  );
 
   if (image && modalImage) {
     modalImage.src = image.src;
@@ -386,8 +452,10 @@ function openModal(item) {
   if (modalIndex < 0) return;
 
   setModalPhoto();
+
   modal.classList.add("open");
   document.body.style.overflow = "hidden";
+
   modal.querySelector(".modal-close")?.focus();
 }
 
@@ -396,6 +464,7 @@ function closeModal() {
 
   modal.classList.remove("open");
   document.body.style.overflow = "";
+
   previousFocus?.focus();
 }
 
@@ -403,13 +472,17 @@ function moveModal(n) {
   if (!activeTiles.length) return;
 
   modalIndex =
-    (modalIndex + n + activeTiles.length) % activeTiles.length;
+    (modalIndex + n + activeTiles.length) %
+    activeTiles.length;
 
   setModalPhoto();
 }
 
 tiles.forEach(item => {
-  item.addEventListener("click", () => openModal(item));
+  item.addEventListener(
+    "click",
+    () => openModal(item)
+  );
 });
 
 modal?.querySelector(".modal-close")
@@ -429,47 +502,63 @@ document.addEventListener("keydown", e => {
   if (!modal?.classList.contains("open")) return;
 
   if (e.key === "Escape") closeModal();
+
   if (e.key === "ArrowLeft") moveModal(-1);
+
   if (e.key === "ArrowRight") moveModal(1);
 
   if (e.key === "Tab") {
-    const buttons = [...modal.querySelectorAll("button")];
+    const buttons = [
+      ...modal.querySelectorAll("button")
+    ];
 
     if (!buttons.length) return;
 
     const first = buttons[0];
     const last = buttons[buttons.length - 1];
 
-    if (e.shiftKey && document.activeElement === first) {
+    if (
+      e.shiftKey &&
+      document.activeElement === first
+    ) {
       e.preventDefault();
       last.focus();
-    } else if (!e.shiftKey && document.activeElement === last) {
+
+    } else if (
+      !e.shiftKey &&
+      document.activeElement === last
+    ) {
       e.preventDefault();
       first.focus();
     }
   }
 });
 
-if (tiles.length) filterGallery("all");
+if (tiles.length) {
+  filterGallery("all");
+}
 
 
 /* =====================================================
    07. GOOGLE SHEETS CONTACT FORM
-   NO REDIRECT + 3 SECOND POPUP
 ===================================================== */
 
 (() => {
   const form = document.getElementById("enquiry-form");
+
   if (!form) return;
 
-  const submitButton = form.querySelector('button[type="submit"]');
+  const submitButton = form.querySelector(
+    'button[type="submit"]'
+  );
+
   const originalText =
-    submitButton?.textContent?.trim() || "Send Enquiry ↗";
+    submitButton?.textContent?.trim() ||
+    "Send Enquiry ↗";
 
   let submitting = false;
   let popupTimer = null;
 
-  /* Create notification */
   const popup = document.createElement("div");
 
   popup.className = "krss-form-toast";
@@ -510,21 +599,33 @@ if (tiles.length) filterGallery("all");
 
     popup.classList.toggle("error", isError);
 
-    popup.querySelector(".krss-toast-icon").textContent =
-      isError ? "!" : "✓";
+    popup.querySelector(
+      ".krss-toast-icon"
+    ).textContent = isError ? "!" : "✓";
 
-    popup.querySelector(".krss-toast-title").textContent = title;
-    popup.querySelector(".krss-toast-description").textContent = message;
+    popup.querySelector(
+      ".krss-toast-title"
+    ).textContent = title;
+
+    popup.querySelector(
+      ".krss-toast-description"
+    ).textContent = message;
 
     popup.classList.add("show");
 
-    popupTimer = setTimeout(closePopup, 3000);
+    popupTimer = setTimeout(
+      closePopup,
+      3000
+    );
   }
 
   form.addEventListener("submit", async event => {
     event.preventDefault();
 
-    if (submitting || !form.reportValidity()) return;
+    if (
+      submitting ||
+      !form.reportValidity()
+    ) return;
 
     const scriptURL = form.action;
 
@@ -538,6 +639,7 @@ if (tiles.length) filterGallery("all");
         "Google Apps Script URL is missing.",
         true
       );
+
       return;
     }
 
@@ -545,8 +647,14 @@ if (tiles.length) filterGallery("all");
 
     if (submitButton) {
       submitButton.disabled = true;
-      submitButton.textContent = "Submitting Enquiry...";
-      submitButton.setAttribute("aria-busy", "true");
+
+      submitButton.textContent =
+        "Submitting Enquiry...";
+
+      submitButton.setAttribute(
+        "aria-busy",
+        "true"
+      );
     }
 
     try {
@@ -561,8 +669,10 @@ if (tiles.length) filterGallery("all");
 
       /*
         no-cors returns an opaque response.
-        Browser cannot verify whether the Google Sheet
-        row was saved or the customer email was sent.
+
+        Browser cannot verify whether the
+        Google Sheet saved the row or whether
+        confirmation emails were delivered.
       */
 
       showPopup(
@@ -573,7 +683,10 @@ if (tiles.length) filterGallery("all");
       form.reset();
 
     } catch (error) {
-      console.error("KRSS Form Submission Error:", error);
+      console.error(
+        "KRSS Form Submission Error:",
+        error
+      );
 
       showPopup(
         "Unable to Send",
@@ -587,52 +700,565 @@ if (tiles.length) filterGallery("all");
       if (submitButton) {
         submitButton.disabled = false;
         submitButton.textContent = originalText;
-        submitButton.removeAttribute("aria-busy");
+
+        submitButton.removeAttribute(
+          "aria-busy"
+        );
       }
     }
   });
 })();
 
-/* END OF KRSS SCRIPT.JS */
 
-/* Home client logo carousel — continuous loop, no arrows */
-(() => {
-  const grid = document.querySelector('.krss-static-grid');
-  if (!grid) return;
-  const cards = Array.from(grid.querySelectorAll('.krss-static-card'));
-  if (!cards.length) return;
-  const marquee = document.createElement('div');
-  marquee.className = 'krss-logo-marquee';
-  marquee.setAttribute('role', 'group');
-  marquee.setAttribute('aria-label', 'Client organisations');
-  const pause = document.createElement('button');
-  pause.type = 'button';
-  pause.className = 'krss-logo-toggle';
-  pause.textContent = 'Pause logos';
-  pause.addEventListener('click', () => {
-    const paused = marquee.classList.toggle('is-paused');
-    pause.textContent = paused ? 'Play logos' : 'Pause logos';
-  });
-  marquee.append(pause);
-  const perRow = Math.ceil(cards.length / 3);
-  for (let i = 0; i < cards.length; i += perRow) {
-    const row = document.createElement('div');
-    row.className = 'krss-logo-row';
-    const track = document.createElement('div');
-    track.className = 'krss-logo-track';
-    const group = document.createElement('div');
-    group.className = 'krss-logo-group';
-    cards.slice(i, i + perRow).forEach(card => {
-      card.querySelector('img')?.setAttribute('loading', 'eager');
-      group.append(card);
-    });
-    const duplicate = group.cloneNode(true);
-    duplicate.setAttribute('aria-hidden', 'true');
-    track.append(group, duplicate);
-    row.append(track);
-    marquee.append(row);
+/* =====================================================
+   08. VERIFIED 9-LOGO AUTO SLIDER
+   ONE ROW / FULL WIDTH / NO SCROLLBAR
+   AUTOMATIC MOVEMENT / 2 SECONDS PER CARD
+===================================================== */
+
+(function initKRSSNineSlider() {
+  const viewport = document.querySelector(
+    ".krss-nine-viewport"
+  );
+
+  const track = document.getElementById(
+    "krss-nine-track"
+  );
+
+  const group = document.getElementById(
+    "krss-nine-original"
+  );
+
+  if (
+    !viewport ||
+    !track ||
+    !group ||
+    track.dataset.krssRunning === "1"
+  ) {
+    return;
   }
-  grid.replaceWith(marquee);
+
+  // Prevent duplicate initialization
+  track.dataset.krssRunning = "1";
+
+  // Keep original 9 logo cards
+  const sourceCards = Array.from(group.children)
+    .slice(0, 9)
+    .map(el => el.cloneNode(true));
+
+  if (!sourceCards.length) return;
+
+  let width = 1;
+  let step = 196;
+  let offset = 0;
+  let last = null;
+
+  let pointerDown = false;
+  let startPointer = 0;
+  let startOffset = 0;
+  let resizeTimeout;
+
+  function build() {
+    // Disable CSS-based animation
+    track.style.setProperty(
+      "animation",
+      "none",
+      "important"
+    );
+
+    track.style.setProperty(
+      "transition",
+      "none",
+      "important"
+    );
+
+    // Restore the 9 original logos
+    group.replaceChildren(
+      ...sourceCards.map(el => el.cloneNode(true))
+    );
+
+    // Remove previously generated groups
+    for (const old of Array.from(track.children)) {
+      if (old !== group) {
+        old.remove();
+      }
+    }
+
+    // Make sure one cycle fills the viewport
+    let loops = 0;
+
+    while (
+      group.getBoundingClientRect().width <
+        viewport.clientWidth + 120 &&
+      loops < 20
+    ) {
+      sourceCards.forEach(el => {
+        const copy = el.cloneNode(true);
+
+        copy.setAttribute(
+          "aria-hidden",
+          "true"
+        );
+
+        const img = copy.querySelector("img");
+
+        if (img) {
+          img.alt = "";
+        }
+
+        group.append(copy);
+      });
+
+      loops++;
+    }
+
+    // Duplicate group for seamless looping
+    const duplicate = group.cloneNode(true);
+
+    duplicate.removeAttribute("id");
+
+    duplicate.setAttribute(
+      "aria-hidden",
+      "true"
+    );
+
+    duplicate.querySelectorAll("img").forEach(img => {
+      img.alt = "";
+    });
+
+    track.appendChild(duplicate);
+
+    // Calculate actual cycle width
+    width = group.getBoundingClientRect().width;
+
+    const first = group.children[0];
+    const second = group.children[1];
+
+    step = first && second
+      ? second.offsetLeft - first.offsetLeft
+      : 196;
+
+    if (step <= 0) {
+      step = 196;
+    }
+
+    offset = (
+      (offset % width) + width
+    ) % width;
+
+    draw();
+  }
+
+  function draw() {
+    track.style.setProperty(
+      "transform",
+      `translate3d(${-offset}px,0,0)`,
+      "important"
+    );
+  }
+
+  function tick(time) {
+    if (last === null) {
+      last = time;
+    }
+
+    const dt = Math.min(
+      (time - last) / 1000,
+      0.1
+    );
+
+    last = time;
+
+    if (
+      !pointerDown &&
+      !document.hidden &&
+      width > 0
+    ) {
+      // Automatically move right to left
+      // One logo distance approximately 2 sec
+      offset = (
+        offset + (step * dt / 2)
+      ) % width;
+
+      draw();
+    }
+
+    requestAnimationFrame(tick);
+  }
+
+  // Manual mouse/touch dragging
+  viewport.addEventListener(
+    "pointerdown",
+    e => {
+      if (
+        e.pointerType === "mouse" &&
+        e.button !== 0
+      ) {
+        return;
+      }
+
+      pointerDown = true;
+      startPointer = e.clientX;
+      startOffset = offset;
+
+      if (e.pointerType === "mouse") {
+        viewport.setPointerCapture(e.pointerId);
+      }
+    }
+  );
+
+  viewport.addEventListener(
+    "pointermove",
+    e => {
+      if (
+        !pointerDown ||
+        width <= 0
+      ) {
+        return;
+      }
+
+      offset = (
+        (
+          startOffset -
+          (e.clientX - startPointer)
+        ) % width + width
+      ) % width;
+
+      draw();
+    }
+  );
+
+  function endDragging() {
+    pointerDown = false;
+  }
+
+  viewport.addEventListener(
+    "pointerup",
+    endDragging
+  );
+
+  viewport.addEventListener(
+    "pointercancel",
+    endDragging
+  );
+
+  viewport.addEventListener(
+    "lostpointercapture",
+    endDragging
+  );
+
+  // Initialize
+  build();
+
+  // Recalculate layout on resize
+  window.addEventListener(
+    "resize",
+    () => {
+      clearTimeout(resizeTimeout);
+
+      resizeTimeout = setTimeout(
+        build,
+        160
+      );
+    },
+    { passive: true }
+  );
+
+  // Start animation
+  requestAnimationFrame(tick);
+})();
+
+
+/* =====================================================
+   09. DYNAMIC COPYRIGHT YEAR
+===================================================== */
+
+const yearElement = document.getElementById("year");
+
+if (yearElement) {
+  yearElement.textContent =
+    new Date().getFullYear();
+}
+
+
+/* =====================================================
+   END OF KRSS SCRIPT.JS
+===================================================== */
+
+
+
+
+/* =====================================================
+   KRSS CINEMATIC SECURITY VIDEO
+   Autoplay on visibility / Pause off-screen
+   Full video popup with sound
+===================================================== */
+
+(() => {
+  "use strict";
+
+  const section = document.getElementById(
+    "security-in-action"
+  );
+
+  const video = document.getElementById(
+    "krss-cinematic-video"
+  );
+
+  const toggle = document.getElementById(
+    "krss-cinematic-toggle"
+  );
+
+  const toggleIcon = toggle?.querySelector(
+    ".krss-cinematic-play-icon"
+  );
+
+  const watchButton = document.getElementById(
+    "krss-cinematic-watch"
+  );
+
+  const modal = document.getElementById(
+    "krss-cinematic-modal"
+  );
+
+  const closeButton = document.getElementById(
+    "krss-cinematic-close"
+  );
+
+  const fullVideo = document.getElementById(
+    "krss-cinematic-full-video"
+  );
+
+  if (
+    !section ||
+    !video ||
+    !toggle ||
+    !modal ||
+    !fullVideo
+  ) {
+    return;
+  }
+
+  if (section.dataset.initialized === "true") {
+    return;
+  }
+
+  section.dataset.initialized = "true";
+
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  );
+
+  let isVisible = false;
+  let manuallyPaused = false;
+  let returnFocus = null;
+
+  video.muted = true;
+  video.playsInline = true;
+  video.loop = true;
+
+  function updateButton() {
+    const playing = !video.paused;
+
+    toggle.classList.toggle("is-playing", playing);
+
+    toggle.setAttribute(
+      "aria-label",
+      playing ? "Pause security video" : "Play security video"
+    );
+
+    toggle.setAttribute(
+      "aria-pressed",
+      String(playing)
+    );
+
+    if (toggleIcon) {
+      toggleIcon.textContent = playing ? "Ⅱ" : "▶";
+    }
+  }
+
+  async function startBackground() {
+    if (
+      !isVisible ||
+      document.hidden ||
+      manuallyPaused ||
+      reducedMotion.matches ||
+      modal.classList.contains("is-open")
+    ) {
+      return;
+    }
+
+    try {
+      video.muted = true;
+      await video.play();
+    } catch (error) {
+      // Browser may block autoplay.
+      // The visitor can use the play button.
+    }
+
+    updateButton();
+  }
+
+  function stopBackground() {
+    video.pause();
+    updateButton();
+  }
+
+  // Pause / play the embedded video
+  toggle.addEventListener("click", async () => {
+    if (!video.paused) {
+      manuallyPaused = true;
+      stopBackground();
+    } else {
+      manuallyPaused = false;
+
+      try {
+        video.muted = true;
+        await video.play();
+      } catch (error) {
+        // Playback unavailable.
+      }
+
+      updateButton();
+    }
+  });
+
+  video.addEventListener("play", updateButton);
+  video.addEventListener("pause", updateButton);
+
+  // Open full-screen video player
+  function openFullVideo() {
+    returnFocus = document.activeElement;
+
+    stopBackground();
+
+    modal.classList.add("is-open");
+    modal.setAttribute("aria-hidden", "false");
+
+    document.body.style.overflow = "hidden";
+
+    fullVideo.currentTime = 0;
+    fullVideo.muted = false;
+    fullVideo.controls = true;
+
+    closeButton?.focus();
+
+    fullVideo.play().catch(() => {
+      // User can press Play using native controls.
+    });
+  }
+
+  function closeFullVideo() {
+    fullVideo.pause();
+
+    try {
+      fullVideo.currentTime = 0;
+    } catch (error) {
+      // Ignore seek error before metadata loads.
+    }
+
+    modal.classList.remove("is-open");
+    modal.setAttribute("aria-hidden", "true");
+
+    document.body.style.overflow = "";
+
+    returnFocus?.focus();
+
+    startBackground();
+  }
+
+  watchButton?.addEventListener(
+    "click",
+    openFullVideo
+  );
+
+  closeButton?.addEventListener(
+    "click",
+    closeFullVideo
+  );
+
+  modal.addEventListener("click", event => {
+    if (event.target === modal) {
+      closeFullVideo();
+    }
+  });
+
+  document.addEventListener("keydown", event => {
+    if (!modal.classList.contains("is-open")) {
+      return;
+    }
+
+    if (event.key === "Escape") {
+      closeFullVideo();
+    }
+
+    if (event.key === "Tab") {
+      // Keep keyboard focus inside video popup.
+      const first = closeButton;
+      const last = fullVideo;
+
+      if (
+        event.shiftKey &&
+        document.activeElement === first
+      ) {
+        event.preventDefault();
+        last.focus();
+      } else if (
+        !event.shiftKey &&
+        document.activeElement === last
+      ) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+  });
+
+  // Autoplay only when section is visible
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      entries => {
+        isVisible = entries[0].isIntersecting;
+
+        if (isVisible) {
+          startBackground();
+        } else {
+          stopBackground();
+        }
+      },
+      {
+        threshold: 0.35
+      }
+    );
+
+    observer.observe(section);
+
+  } else {
+    isVisible = true;
+    startBackground();
+  }
+
+  // Pause when switching tabs
+  document.addEventListener(
+    "visibilitychange",
+    () => {
+      if (document.hidden) {
+        stopBackground();
+        fullVideo.pause();
+      } else if (!modal.classList.contains("is-open")) {
+        startBackground();
+      }
+    }
+  );
+
+  reducedMotion.addEventListener("change", () => {
+    if (reducedMotion.matches) {
+      stopBackground();
+    } else {
+      startBackground();
+    }
+  });
+
+  updateButton();
 })();
 
 
