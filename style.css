@@ -54,8 +54,8 @@
 
 /* ---------- Brochure alignment (Nov 2026) ---------- */
 .logo img{border-radius:0;object-fit:contain;background:none}
-.hero-bg{background:linear-gradient(90deg,rgba(4,15,41,.97) 0%,rgba(6,19,52,.88) 42%,rgba(6,19,52,.35) 100%),url('assets/officers-salute.webp') center 40%/cover}
-@media(max-width:800px){.hero-bg{background:linear-gradient(90deg,rgba(4,15,41,.94),rgba(4,15,41,.66)),url('assets/officers-salute.webp') center/cover}}
+.hero-bg{background:linear-gradient(90deg,rgba(4,15,41,.97) 0%,rgba(6,19,52,.88) 42%,rgba(6,19,52,.35) 100%),url('assets/officers-salute.png') center 40%/cover}
+@media(max-width:800px){.hero-bg{background:linear-gradient(90deg,rgba(4,15,41,.94),rgba(4,15,41,.66)),url('assets/officers-salute.png') center/cover}}
 .footer-badges{font-size:11px;color:#d4ae60;letter-spacing:.04em}
 .footer-contact span{font-size:13px;color:#c1cde3}.footer-contact small{color:#8fa0bf;font-size:11px}
 .content-layout img.img-contain{object-fit:contain;background:linear-gradient(180deg,#f3f5fa,#e9edf5);padding:18px 0}
