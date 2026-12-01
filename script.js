@@ -634,3 +634,238 @@ if (tiles.length) filterGallery("all");
   }
   grid.replaceWith(marquee);
 })();
+
+
+/* ==========================================
+   KRSS - AUTOMATIC CLIENT LOGO ROTATION
+========================================== */
+
+function initClientLogoRotation() {
+    const marquee = document.querySelector(".krss-logo-marquee");
+
+    if (!marquee || marquee.dataset.initialized) return;
+
+    marquee.dataset.initialized = "true";
+
+    const rows = marquee.querySelectorAll(".krss-logo-row");
+
+    rows.forEach((row, index) => {
+        const track = row.querySelector(".krss-logo-track");
+        const group = track?.querySelector(".krss-logo-group");
+
+        if (!track || !group) return;
+
+        // Disable old CSS animations
+        track.style.setProperty("animation", "none", "important");
+
+        // Remove old duplicate groups
+        Array.from(track.children).forEach(child => {
+            if (child !== group) child.remove();
+        });
+
+        // Automatically duplicate logos for infinite scrolling
+        const clone = group.cloneNode(true);
+
+        clone.setAttribute("aria-hidden", "true");
+        clone.setAttribute("inert", "");
+
+        track.appendChild(clone);
+
+        let position = 0;
+        let lastTime = 0;
+        let groupWidth = group.getBoundingClientRect().width;
+
+        // Second row moves in opposite direction
+        const direction = index % 2 === 0 ? -1 : 1;
+
+        // Adjust speed for mobile and desktop
+        function getSpeed() {
+            return window.innerWidth <= 650 ? 40 : 55;
+        }
+
+        function updateWidth() {
+            groupWidth = group.getBoundingClientRect().width;
+        }
+
+        const observer = new ResizeObserver(updateWidth);
+        observer.observe(group);
+
+        function animate(time) {
+            if (!lastTime) lastTime = time;
+
+            const delta = Math.min((time - lastTime) / 1000, 0.05);
+            lastTime = time;
+
+            const reducedMotion = window.matchMedia(
+                "(prefers-reduced-motion: reduce)"
+            ).matches;
+
+            if (!reducedMotion &&
+                !marquee.classList.contains("is-paused") &&
+                groupWidth > 0) {
+
+                position += direction * getSpeed() * delta;
+
+                // Seamless infinite loop
+                position = ((position % groupWidth)
+                    + groupWidth) % groupWidth;
+
+                track.style.setProperty(
+                    "transform",
+                    `translate3d(${position - groupWidth}px, 0, 0)`,
+                    "important"
+                );
+
+            } else if (reducedMotion) {
+                track.style.setProperty(
+                    "transform", "none", "important"
+                );
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        requestAnimationFrame(animate);
+    });
+}
+
+/* Automatically start when website loads */
+
+if (document.readyState === "loading") {
+    document.addEventListener(
+        "DOMContentLoaded",
+        initClientLogoRotation
+    );
+} else {
+    initClientLogoRotation();
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  const cards = document.querySelectorAll(".krss-static-card, .client-brand, .krss-logo-card");
+
+  cards.forEach((card) => {
+    const img = card.querySelector("img");
+    if (!img) return;
+
+    const altText = (img.alt || "").toLowerCase();
+    const srcText = (img.src || "").toLowerCase();
+    const text = `${altText} ${srcText}`;
+
+    if (text.includes("aditya") || text.includes("birla")) {
+      card.classList.add("logo-aditya-birla");
+    }
+
+    if (text.includes("larsen") || text.includes("toubro") || text.includes("l&t")) {
+      card.classList.add("logo-lt");
+    }
+
+    if (text.includes("lodha")) {
+      card.classList.add("logo-lodha");
+    }
+  });
+});
+
+/* KRSS - Automatic Individual Logo Rotation */
+
+(function () {
+
+    function rotateClientLogos() {
+
+        const logos = document.querySelectorAll("img");
+
+        logos.forEach((img) => {
+
+            const name = (
+                img.alt + " " +
+                img.src + " " +
+                (img.parentElement?.textContent || "")
+            ).toLowerCase();
+
+            let direction = 1;
+            let delay = 0;
+
+            if (/aditya|birla/.test(name)) {
+                direction = 1;
+                delay = 0;
+            } 
+            else if (/larsen|toubro|l&t/.test(name)) {
+                direction = -1;
+                delay = 1000;
+            } 
+            else if (/lodha/.test(name)) {
+                direction = 1;
+                delay = 2000;
+            } 
+            else {
+                return;
+            }
+
+            if (img.dataset.rotationActive) return;
+
+            img.dataset.rotationActive = "true";
+
+            img.style.setProperty(
+                "animation", "none", "important"
+            );
+
+            img.style.setProperty(
+                "transition", "none", "important"
+            );
+
+            img.style.setProperty(
+                "transform-origin", "center", "important"
+            );
+
+            let start = performance.now() + delay;
+
+            function animate(time) {
+
+                if (time >= start) {
+
+                    const progress =
+                        ((time - start) % 5000) / 5000;
+
+                    const angle =
+                        Math.sin(progress * Math.PI)
+                        * 80 * direction;
+
+                    img.style.setProperty(
+                        "transform",
+                        `rotate(${angle}deg)`,
+                        "important"
+                    );
+                }
+
+                requestAnimationFrame(animate);
+            }
+
+            if (!window.matchMedia(
+                "(prefers-reduced-motion: reduce)"
+            ).matches) {
+                requestAnimationFrame(animate);
+            }
+        });
+    }
+
+    function init() {
+        rotateClientLogos();
+
+        const observer = new MutationObserver(
+            rotateClientLogos
+        );
+
+        observer.observe(document.body, {
+            childList: true,
+            subtree: true
+        });
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+    } else {
+        init();
+    }
+
+})();
+
+

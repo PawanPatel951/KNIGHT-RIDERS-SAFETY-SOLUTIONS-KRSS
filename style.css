@@ -54,8 +54,8 @@
 
 /* ---------- Brochure alignment (Nov 2026) ---------- */
 .logo img{border-radius:0;object-fit:contain;background:none}
-.hero-bg{background:linear-gradient(90deg,rgba(4,15,41,.97) 0%,rgba(6,19,52,.88) 42%,rgba(6,19,52,.35) 100%),url('assets/officers-salute.png') center 40%/cover}
-@media(max-width:800px){.hero-bg{background:linear-gradient(90deg,rgba(4,15,41,.94),rgba(4,15,41,.66)),url('assets/officers-salute.png') center/cover}}
+.hero-bg{background:linear-gradient(90deg,rgba(4,15,41,.97) 0%,rgba(6,19,52,.88) 42%,rgba(6,19,52,.35) 100%),url('assets/officers-salute.webp') center 40%/cover}
+@media(max-width:800px){.hero-bg{background:linear-gradient(90deg,rgba(4,15,41,.94),rgba(4,15,41,.66)),url('assets/officers-salute.webp') center/cover}}
 .footer-badges{font-size:11px;color:#d4ae60;letter-spacing:.04em}
 .footer-contact span{font-size:13px;color:#c1cde3}.footer-contact small{color:#8fa0bf;font-size:11px}
 .content-layout img.img-contain{object-fit:contain;background:linear-gradient(180deg,#f3f5fa,#e9edf5);padding:18px 0}
@@ -895,3 +895,68 @@ figure.client-brand{margin:0;display:flex;flex-direction:column;justify-content:
 @media (max-width: 600px) {
   .client-brand-grid > .client-brand:last-child:nth-child(odd) { width: calc((100% - 9px) / 2); }
 }
+
+/* Isolated JS-driven client ticker */
+.krss-auto-clients{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;width:100%;overflow:hidden}
+.krss-auto-row{min-width:0;width:100%;overflow:hidden;padding:4px 0}
+.krss-auto-track,.krss-auto-group{display:flex;flex-wrap:nowrap;width:max-content;max-width:none;flex:none;animation:none!important;transition:none!important}
+.krss-auto-track{will-change:transform;gap:0}
+.krss-auto-group{gap:14px;padding-right:14px}
+.krss-auto-group .krss-static-card{flex:0 0 180px;width:180px;height:104px;min-height:104px;margin:0;transform:none!important;transition:none!important;border-color:#e1e8f1!important;box-shadow:none!important}
+.krss-auto-group .krss-static-card img{filter:none!important;opacity:1!important;transform:none!important}
+@media(max-width:650px){.krss-auto-clients{gap:8px}.krss-auto-group{gap:10px;padding-right:10px}.krss-auto-group .krss-static-card{flex-basis:140px;width:140px;height:85px;min-height:85px}}
+@media(prefers-reduced-motion:reduce){.krss-auto-row{overflow-x:auto}.krss-auto-group[aria-hidden=true],.krss-auto-clients .krss-logo-toggle{display:none!important}.krss-auto-track{transform:none!important;will-change:auto}}
+
+
+/* Specific client logos - premium rotated look */
+.logo-aditya-birla img {
+  transform: rotate(-8deg);
+}
+
+.logo-lt img {
+  transform: rotate(6deg);
+}
+
+.logo-lodha img {
+  transform: rotate(-10deg);
+}
+
+.logo-aditya-birla img,
+.logo-lt img,
+.logo-lodha img {
+  transition: transform 0.35s ease;
+  transform-origin: center center;
+}
+
+/* Optional: hover par halka straight/settle effect */
+.logo-aditya-birla:hover img,
+.logo-lt:hover img,
+.logo-lodha:hover img {
+  transform: rotate(0deg) scale(1.02);
+}
+
+.logo-aditya-birla img {
+  transform: rotate(80deg);
+}
+
+.logo-lt img {
+  transform: rotate(-80deg);
+}
+
+.logo-lodha img {
+  transform: rotate(80deg);
+}
+
+.logo-aditya-birla img,
+.logo-lt img,
+.logo-lodha img {
+  transition: transform 0.35s ease;
+  transform-origin: center center;
+}
+
+.logo-aditya-birla img { transform: rotate(-8deg); }
+.logo-lt img { transform: rotate(7deg); }
+.logo-lodha img { transform: rotate(-9deg); }
+
+
+
