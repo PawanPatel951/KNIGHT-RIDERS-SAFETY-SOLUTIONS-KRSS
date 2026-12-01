@@ -98,7 +98,7 @@ document.addEventListener("keydown", event => {
 
 /* Close when switching to desktop */
 window.addEventListener("resize", () => {
-  if (window.innerWidth > 800) closeMobileMenu();
+  if (window.innerWidth > 980) closeMobileMenu();
 });
 
 
@@ -594,3 +594,43 @@ if (tiles.length) filterGallery("all");
 })();
 
 /* END OF KRSS SCRIPT.JS */
+
+/* Home client logo carousel — continuous loop, no arrows */
+(() => {
+  const grid = document.querySelector('.krss-static-grid');
+  if (!grid) return;
+  const cards = Array.from(grid.querySelectorAll('.krss-static-card'));
+  if (!cards.length) return;
+  const marquee = document.createElement('div');
+  marquee.className = 'krss-logo-marquee';
+  marquee.setAttribute('role', 'group');
+  marquee.setAttribute('aria-label', 'Client organisations');
+  const pause = document.createElement('button');
+  pause.type = 'button';
+  pause.className = 'krss-logo-toggle';
+  pause.textContent = 'Pause logos';
+  pause.addEventListener('click', () => {
+    const paused = marquee.classList.toggle('is-paused');
+    pause.textContent = paused ? 'Play logos' : 'Pause logos';
+  });
+  marquee.append(pause);
+  const perRow = Math.ceil(cards.length / 3);
+  for (let i = 0; i < cards.length; i += perRow) {
+    const row = document.createElement('div');
+    row.className = 'krss-logo-row';
+    const track = document.createElement('div');
+    track.className = 'krss-logo-track';
+    const group = document.createElement('div');
+    group.className = 'krss-logo-group';
+    cards.slice(i, i + perRow).forEach(card => {
+      card.querySelector('img')?.setAttribute('loading', 'eager');
+      group.append(card);
+    });
+    const duplicate = group.cloneNode(true);
+    duplicate.setAttribute('aria-hidden', 'true');
+    track.append(group, duplicate);
+    row.append(track);
+    marquee.append(row);
+  }
+  grid.replaceWith(marquee);
+})();

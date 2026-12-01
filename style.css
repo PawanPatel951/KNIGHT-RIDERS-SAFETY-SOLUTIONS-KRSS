@@ -821,3 +821,77 @@ figure.client-brand{margin:0;display:flex;flex-direction:column;justify-content:
     transform: none;
   }
 }
+
+/* Larger KRSS branding and continuously cycling client logos */
+.header .navwrap{min-height:100px;gap:18px}
+.header .logo{flex:0 0 auto;gap:12px}
+.header .logo img{width:76px;height:76px;flex:0 0 76px;object-fit:contain}
+.header .logo strong{font-size:25px;letter-spacing:-.045em;white-space:nowrap}
+.header .logo small{font-size:10px;letter-spacing:.09em;white-space:nowrap}
+.header .navlinks{gap:clamp(12px,1.35vw,22px)}
+.footer .logo img{width:68px;height:68px;flex:0 0 68px}
+.footer .logo strong{font-size:22px}
+@media(max-width:1180px){.header .btn{display:none}}
+@media(max-width:980px){
+  .header .navwrap{min-height:88px}
+  .header .logo img{width:65px;height:65px;flex-basis:65px}
+  .header .logo strong{font-size:23px}
+  .header .menu-toggle{display:block;flex-shrink:0}
+  .header .navlinks{display:none;position:absolute;top:100%;left:0;right:0;background:white;padding:20px 24px 26px;box-shadow:0 20px 25px #08122e20;flex-direction:column;align-items:flex-start;gap:0}
+  .header .navlinks.open{display:flex}
+  .header .navlinks a{width:100%;padding:13px 3px;font-size:15px;border-bottom:1px solid var(--border)}
+}
+@media(max-width:480px){
+  .header .navwrap{min-height:80px;gap:8px}
+  .header .logo{gap:8px}
+  .header .logo img{width:58px;height:58px;flex-basis:58px}
+  .header .logo strong{font-size:clamp(18px,5.5vw,22px)}
+  .header .logo small{font-size:8px;letter-spacing:.06em}
+  .header .menu-toggle{padding:7px}
+}
+.krss-logo-marquee{display:grid;gap:15px;min-width:0}
+.krss-logo-row{overflow:hidden;padding:5px 0 9px}
+.krss-logo-track{display:flex;width:max-content;animation:krss-logo-cycle 34s linear infinite;will-change:transform}
+.krss-logo-row:nth-of-type(2) .krss-logo-track{animation-direction:reverse;animation-duration:38s}
+.krss-logo-row:nth-of-type(3) .krss-logo-track{animation-duration:36s}
+.krss-logo-group{display:flex;gap:15px;padding-right:15px;flex:none}
+.krss-logo-group .krss-static-card{width:clamp(150px,17vw,190px);flex:none}
+@keyframes krss-logo-cycle{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.krss-logo-marquee:hover .krss-logo-track,.krss-logo-marquee.is-paused .krss-logo-track{animation-play-state:paused}
+.krss-logo-toggle{justify-self:end;background:#fff;color:var(--navy);border:1px solid var(--border);border-radius:7px;padding:6px 12px;font-size:12px;font-weight:800}
+.krss-logo-toggle:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media(max-width:650px){.krss-logo-marquee{gap:5px}.krss-logo-group{gap:10px;padding-right:10px}.krss-logo-group .krss-static-card{width:145px}}
+@media(prefers-reduced-motion:reduce){
+ .krss-logo-track{animation:none;width:100%;will-change:auto}
+ .krss-logo-group{display:grid;width:100%;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));padding:0}
+ .krss-logo-group .krss-static-card{width:auto}
+ .krss-logo-group[aria-hidden="true"],.krss-logo-toggle{display:none}
+}
+
+/* Mobile client logos: uninterrupted two-column reduced-motion grid,
+   seamless horizontal scrolling when motion is enabled. */
+@media (max-width: 650px) {
+  .krss-logo-marquee { grid-template-columns: minmax(0, 1fr); width: 100%; max-width: 100%; }
+  .krss-logo-row { min-width: 0; max-width: 100%; }
+  .krss-logo-group .krss-static-card { flex: 0 0 clamp(120px, 42vw, 165px); width: clamp(120px, 42vw, 165px); }
+  .krss-static-card img { min-width: 0; object-fit: contain; }
+  .client-brand-grid > .client-brand.reveal { opacity: 1; visibility: visible; transform: none; }
+  .client-brand-grid > .client-brand:last-child:nth-child(odd),
+  .krss-static-grid > .krss-static-card:last-child:nth-child(odd) { grid-column: 1 / -1; width: calc((100% - 10px) / 2); justify-self: center; }
+}
+@media (max-width: 650px) and (prefers-reduced-motion: reduce) {
+  .krss-logo-marquee { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .krss-logo-marquee .krss-logo-row,
+  .krss-logo-marquee .krss-logo-track,
+  .krss-logo-marquee .krss-logo-group:not([aria-hidden="true"]) { display: contents; animation: none !important; transform: none !important; }
+  .krss-logo-marquee .krss-logo-group[aria-hidden="true"],
+  .krss-logo-marquee .krss-logo-toggle { display: none !important; }
+  .krss-logo-marquee .krss-static-card { width: 100%; min-width: 0; min-height: 87px; margin: 0; }
+  .krss-logo-marquee .krss-logo-row:last-child .krss-logo-group:not([aria-hidden="true"]) > .krss-static-card:last-child { grid-column: 1 / -1; width: calc((100% - 10px) / 2); justify-self: center; }
+}
+@media (hover: none) and (pointer: coarse) {
+  .krss-logo-marquee:not(.is-paused):hover .krss-logo-track { animation-play-state: running; }
+}
+@media (max-width: 600px) {
+  .client-brand-grid > .client-brand:last-child:nth-child(odd) { width: calc((100% - 9px) / 2); }
+}
