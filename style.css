@@ -7002,3 +7002,177 @@ figure.client-brand {
     height: 250px !important;
   }
 }
+
+
+
+/* ==============================================
+   KRSS OUR CLIENTS - LOGO ALIGNMENT FIX
+   Equal cards / Centered logos / Responsive
+============================================== */
+
+/* Main grid */
+
+#clients .client-brand-grid {
+  display: grid !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  gap: 20px !important;
+  align-items: stretch !important;
+  justify-content: center !important;
+}
+
+/* Individual client card */
+
+#clients .client-brand {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  min-width: 0 !important;
+  min-height: 155px !important;
+
+  margin: 0 !important;
+  padding: 20px 14px 16px !important;
+
+  background: #ffffff !important;
+  border: 1px solid #e5eaf0 !important;
+  border-radius: 15px !important;
+
+  text-align: center !important;
+  overflow: hidden !important;
+
+  transform: none !important;
+  rotate: none !important;
+
+  box-shadow: 0 3px 15px rgba(15, 35, 65, 0.035) !important;
+
+  transition:
+    border-color .3s ease,
+    box-shadow .3s ease !important;
+}
+
+#clients .client-brand:hover {
+  transform: none !important;
+  border-color: #d2ad65 !important;
+  box-shadow: 0 10px 25px rgba(15, 35, 65, .09) !important;
+}
+
+/* Logo image alignment */
+
+#clients .client-brand img {
+  display: block !important;
+
+  width: 100% !important;
+  max-width: 170px !important;
+
+  height: 78px !important;
+  max-height: 78px !important;
+
+  margin: 0 auto 12px !important;
+  padding: 0 !important;
+
+  object-fit: contain !important;
+  object-position: center center !important;
+
+  transform: none !important;
+  rotate: none !important;
+  scale: 1 !important;
+
+  filter: none !important;
+  border-radius: 0 !important;
+
+  transition: none !important;
+}
+
+/* Disable logo tilt and zoom on hover */
+
+#clients .client-brand:hover img {
+  transform: none !important;
+  rotate: none !important;
+  scale: 1 !important;
+}
+
+/* Client company name */
+
+#clients .client-brand figcaption {
+  display: block !important;
+
+  width: 100% !important;
+  min-height: 34px !important;
+  margin: 0 !important;
+
+  color: #40516b !important;
+  font-size: 12px !important;
+  font-weight: 650 !important;
+  line-height: 1.4 !important;
+
+  text-align: center !important;
+  overflow-wrap: anywhere !important;
+
+  transform: none !important;
+}
+
+/* Laptop */
+
+@media (max-width: 1200px) {
+  #clients .client-brand-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+  }
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+  #clients .client-brand-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 15px !important;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  #clients .client-brand-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+
+  #clients .client-brand {
+    min-height: 140px !important;
+    padding: 16px 10px 12px !important;
+    border-radius: 12px !important;
+  }
+
+  #clients .client-brand img {
+    height: 66px !important;
+    max-height: 66px !important;
+    max-width: 140px !important;
+    margin-bottom: 10px !important;
+  }
+
+  #clients .client-brand figcaption {
+    font-size: 11px !important;
+    min-height: 32px !important;
+  }
+}
+
+/* Extra small phones */
+
+@media (max-width: 360px) {
+  #clients .client-brand-grid {
+    gap: 9px !important;
+  }
+
+  #clients .client-brand {
+    padding: 12px 8px !important;
+  }
+
+  #clients .client-brand img {
+    height: 55px !important;
+  }
+
+  #clients .client-brand figcaption {
+    font-size: 10px !important;
+  }
+}
